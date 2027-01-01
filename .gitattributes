@@ -1,0 +1,4 @@
+# Build byte-identical runtime files on Windows and Unix.
+codex-api-providers/** text=auto eol=lf
+codex-model-guard/** text=auto eol=lf
+*.png binary

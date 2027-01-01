@@ -45,6 +45,22 @@ def exercise(page, screenshots, width, mock_url):
         dialog.get_by_role("button", name="恢复上一版").click()
         expect(page.locator(".success")).to_contain_text("已恢复")
 
+    # The status dialog is read-only, keyboard accessible, and leaves edits alone.
+    page.emulate_media(color_scheme="dark", reduced_motion="reduce")
+    status = page.get_by_role("button", name="中转状态", exact=True)
+    status.focus()
+    status.press("Enter")
+    expect(dialog.locator(".health-metrics")).to_contain_text("常驻内存")
+    expect(dialog.locator("meter")).to_have_attribute("max", "50331648")
+    assert dialog.evaluate("d => getComputedStyle(d).transitionDuration === '0s'")
+    click("刷新状态")
+    expect(dialog.get_by_role("button", name="刷新状态")).not_to_have_attribute("aria-busy", "true")
+    snapshot("health-dark")
+    page.keyboard.press("Escape")
+    expect(dialog).to_have_count(0)
+    expect(status).to_be_focused()
+    page.emulate_media(color_scheme="light", reduced_motion="no-preference")
+
     # Seed one pre-upgrade menu preference. The new page must only clear it.
     page.evaluate("""async () => {
         async function call(method, params) {

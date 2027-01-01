@@ -1,4 +1,4 @@
-import {el,input,field,select,note,icon} from './ui.mjs';
+import {el,input,field,select,note,icon,avatar} from './ui.mjs';
 import {protocols,providerProtocols,modelLabel,inCodex} from '../shared/providers.mjs';
 import {modelChecklist,nativeModels} from './agent-models.mjs';
 
@@ -90,7 +90,7 @@ export async function agentsPage({body,ui,call,providers,bindings,revision,agent
       const ready=item.status==='ready';
       const details=item.binding?routeLabel(item.binding):!ready?labels[item.status]:
         item.selectable?item.count+' 个模型':item.count?'固定模型':'暂无模型';
-      b.replaceChildren(el('b','',item.name),
+      b.replaceChildren(avatar(item.id,true),el('b','',item.name),
         el('div','meta',state(details,item.binding?item.binding.state==='active':ready),
           el('span','',source?sourceLabel(item):item.relay?'支持中转':'原生目录')));
       return b;
@@ -154,7 +154,7 @@ export async function agentsPage({body,ui,call,providers,bindings,revision,agent
     const names=new Map(providers.map(p=>[p.id,p.name]));
     const refresh=()=>discard(()=>switchTo(current,true));
     const manage=()=>discard(()=>go('config',true));
-    const banner=line(el('div','heading',el('h2','',item.name),state(labels[item.status],item.status==='ready')),
+    const banner=line(el('div','heading',avatar(item.id,true),el('h2','',item.name),state(labels[item.status],item.status==='ready')),
       actions(item.protocols.length||codex?btn('添加中转','plus',()=>discard(create)):null,
         btn('刷新 Agent','refresh',refresh,'plain',true)));
     panel.replaceChildren(banner);
@@ -169,7 +169,7 @@ export async function agentsPage({body,ui,call,providers,bindings,revision,agent
           const method=codex?'restoreBackup':dsh?'restoreDshModels':'restoreAgent';
           const result=await call(method,codex||dsh?{time:previous}:{time:previous,id});
           await reload('已恢复 '+item.name+' 上一版配置。'+(result.menuWarning??''));
-        },true);
+        },true,'back');
       controls.append(btn('恢复上一版','back',restore,'plain'));
     }
     async function clearLegacy() {
@@ -216,7 +216,7 @@ export async function agentsPage({body,ui,call,providers,bindings,revision,agent
         plan.changed?'确认应用':'没有可写入的变化',async()=>{
           const result=await read(apply,{token:plan.token});
           if(result)await reload('已更新 '+item.name+' 的模型。'+(result.menuWarning??'请等任务结束后重载，再刷新 Agent。'));
-        });
+        },false,'branch');
       ok.disabled=!plan.changed;
       ok.closest('dialog').classList.add('config-preview');
     }

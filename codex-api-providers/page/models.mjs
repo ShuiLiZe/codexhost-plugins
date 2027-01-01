@@ -47,7 +47,7 @@ function modelList(box,ui,{items,filters,match,draw,bulk,summary}) {
     if(!list.length)rows.append(el('div','no-models',source.length?'没有匹配的模型。':'暂无模型。可手动添加，或从接口拉取。'));
     pager.replaceChildren();
     if(pages>1) {
-      const prev=btn('上一页',null,()=>{page--;render();}),next=btn('下一页',null,()=>{page++;render();});
+      const prev=btn('上一页','prev',()=>{page--;render();}),next=btn('下一页','next',()=>{page++;render();});
       prev.disabled=!page;next.disabled=page+1>=pages;
       pager.append(prev,note((page+1)+' / '+pages),next);
     }
@@ -62,10 +62,11 @@ function modelList(box,ui,{items,filters,match,draw,bulk,summary}) {
 }
 function removeConfirm(ui,rows,text,run) {
   ui.modal('删除 '+rows.length+' 个模型？',[
-    note(text),el('div','listed',...rows.map(m=>el('code','',m.id)))],'确认删除',run,true);
+    note(text),el('div','listed',...rows.map(m=>el('code','',m.id)))],'确认删除',run,true,'trash');
 }
 const modelBtn=(ui,label,m,run,danger=false)=>{
-  const button=ui.btn(label,null,run,danger?'danger plain':'plain');
+  const symbol=({编辑:'edit',删除:'trash',启用:'power',停用:'power'})[label];
+  const button=ui.btn(label,symbol,run,danger?'danger plain':'plain');
   button.setAttribute('aria-label',label+' '+m.id);
   return button;
 };
@@ -96,7 +97,7 @@ export function providerModels(box,p,ui,change,affected) {
       }
       undo.hidden=!removed.size;
       change();list.reveal(start);
-    });
+    },false,'back');
   }
   const toggleRows=(rows,enabled,render)=>{
     const clearing=!enabled&&rows.some(m=>m.id===p.defaultModel);
@@ -132,7 +133,7 @@ export function providerModels(box,p,ui,change,affected) {
     const sort=input('排序',m?.sort??p.models.length+1,'','number');sort.min='0';
     const enabled=check('启用模型',m?.enabled??true);
     modal(m?'编辑模型':'手动添加模型',[field('模型 ID',id),el('div','grid',field('前缀',prefix),field('显示名',display),
-      field('上下文窗口',size),field('排序',sort)),toggle('启用模型',enabled)],m?'完成编辑':'添加',()=>{
+      field('上下文窗口',size),field('排序',sort)),toggle('启用模型',enabled,true)],m?'完成编辑':'添加',()=>{
       const key=modelId(id.value);
       if(!m&&p.models.some(row=>row.id===key))throw new Error('此模型已在供应商列表中。');
       const next=validateModel({id:key,prefix:prefix.value,displayName:display.value,
@@ -145,7 +146,7 @@ export function providerModels(box,p,ui,change,affected) {
       if(!m&&!p.defaultModel&&next.enabled)p.defaultModel=key;
       change(!next.enabled&&key===p.defaultModel);
       if(!m&&p.models.length>8)list.find(key);else list.render();
-    });
+    },false,m?'edit':'cube');
   }
   const list=modelList(box,ui,{
     filters:[['all','全部状态'],['on','已启用'],['off','已停用']],

@@ -5,7 +5,7 @@ export function headers(p,wireApi=p.wireApi) {
     ...(wireApi==='anthropic'?{'anthropic-version':'2023-06-01',...(p.apiKey?{'x-api-key':p.apiKey}:{})}:
       p.apiKey ? {Authorization:'Bearer ' + p.apiKey} : {})};
 }
-export async function limited(stream, max) {
+export async function limitedBytes(stream, max) {
   const chunks = [];
   let size = 0;
   if (stream) for await (const chunk of stream) {
@@ -13,7 +13,10 @@ export async function limited(stream, max) {
     check(size <= max, '响应超过大小限制。');
     chunks.push(chunk);
   }
-  return Buffer.concat(chunks).toString('utf8');
+  return Buffer.concat(chunks,size);
+}
+export async function limited(stream,max) {
+  return (await limitedBytes(stream,max)).toString('utf8');
 }
 function http(status, raw, request) {
   if (status === 401) return '认证失败（401），请检查 API Key 是否正确或过期。';

@@ -8,6 +8,7 @@ import {configManager} from './config.mjs';
 import {activeModels} from './multi.mjs';
 import {testConnection,discover} from './network.mjs';
 import {chatBridge} from './chat.mjs';
+import {relayHealth} from './relay-health.mjs';
 import {agents,loadRoutes} from './agents.mjs';
 import {dshManager} from './dsh.mjs';
 import {pickerData,dshId} from './picker-data.mjs';
@@ -78,6 +79,7 @@ export async function activate(ctx,{cli,env}={}) {
   // Upgrades can start with an existing catalog but no menu projection.
   // Preserve any old menu preferences until the user confirms their choice.
   await menus.refresh(...(config.picker()?['codex']:[]),...menus.managed());
+  const health=await relayHealth(dir,bridge);
   const revision=()=>hash(raw)??'empty';
   function result() {
     const bindings=[...routes.values()].map(r=>({agent:r.agent,provider:r.provider,wireApi:r.wireApi,models:r.models}));
@@ -131,6 +133,7 @@ export async function activate(ctx,{cli,env}={}) {
   }
   const methods={
     ping:()=>({pid:process.pid,ok:true}),
+    getRelayHealth:health.snapshot,
     listProviders:result,
     listRemovedModels:params=>{fresh(params);return listRemovedModels(tx,dbPath,params);},
     getSettings:()=>({codexHome:settings.codexHome??'',effectiveHome:home,defaultHome:fallback}),
@@ -257,6 +260,7 @@ export async function activate(ctx,{cli,env}={}) {
     stop.abort();
     await Promise.allSettled([...active]);
     await bridge.close();
+    await health.close();
     config.invalidate();dsh.invalidate();manager.close();list=[];raw=null;
   };
 }

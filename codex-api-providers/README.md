@@ -1,10 +1,18 @@
 # Agent 模型与中转
 
-**0.0.5 · codex-api-providers · manifestVersion 2**
+**0.0.6 · codex-api-providers · manifestVersion 2**
 
 在「Agent」里选 Codex 或 DeepSeek Harness（DSH），直接勾选要用的模型。同一中转只填一次地址和密钥，每个 Agent 都可以有自己的清单。手机 Web 和 Desktop 共用配置。
 
 ![Codex 保留原网关和两家中转的同一型号](screenshots/preview.png)
+
+## 0.0.6 的中转与界面更新
+
+- 点导航右侧的「中转状态」（手机上是脉搏图标）查看本机是否监听、在途请求、字节预留、JS 堆、进程常驻内存和最近的 HTTP 失败状态。点「刷新状态」取新样本，不会测试供应商或发起推理。
+- 常规转发直接检查 UTF-8 字节中的顶层 `model` 和 `stream`，字段位置不限。改写模型别名时保留其他字节。拒绝无效 JSON、重复的路由字段及超过 256 层的嵌套。仅显式 `stream: true` 请求事件流，压缩和令牌计数请求使用 JSON。客户端断开时取消上游请求。
+- 请求体上限 12 MiB，所有在途请求合计预留 48 MiB。分块上传按缓冲区容量预留。Codex 转 Chat 还需缓冲回复，每次按 12 MiB 预留，转换结果和上游回复各限 12 MiB。过大的请求返回 413，额度暂满返回 429 和 `Retry-After: 2`。请等当前任务完成后再试。插件不会重放已中断的请求。
+- 空间预留用于限制并发，进程还会使用网络缓冲区等内存。运行期间每 10 秒采样，有请求时将本次和上次的数值快照保存在插件数据目录的 `relay-health.json`。记录不含对话、模型名、地址或密钥。采样峰值可能漏掉瞬时尖峰。
+- 新图标、导航动效、开关与状态提示跟随宿主主题。桌面弹窗与手机底部面板保留标题和操作栏，长表单可在中间滚动。系统开启「减少动态效果」时关闭过渡。
 
 ## 只保留要用的模型
 
@@ -33,8 +41,8 @@
 
 在 Desktop 打开「设置 → 插件」，在 Web 打开「插件 → 插件中心」。首次安装从第 2 步开始。
 
-1. **已装旧版时**，先等使用本机中转的任务结束。在「已安装」点开「Agent 模型与中转」（0.0.1 叫「Codex 第三方 API 供应商」），选择「卸载 → 确认卸载」。CodexHost 0.71.0 的普通卸载保留插件数据，卸载期间本机中转会暂停。请勿清除数据或手动删除插件数据目录。
-2. 点「导入插件 → 本地 .zip」，选择 `codex-api-providers-0.0.5.zip`，点「安装」。请勿选择文件名含 `-source-` 的源码包。也可从「本地目录」导入包含 `manifest.json` 的插件目录。
+1. **已装旧版时**，先等使用本机中转的任务结束并备份插件数据与 Codex 配置。有「更新」入口时直接为已安装的插件选择新版 ZIP。仅有普通导入时，在「已安装」点开「Agent 模型与中转」（0.0.1 叫「Codex 第三方 API 供应商」），选择「卸载 → 确认卸载」。CodexHost 0.71.0 的普通卸载保留插件数据，卸载期间本机中转会暂停。请勿清除数据或手动删除插件数据目录。
+2. 点「导入插件 → 本地 .zip」，选择 `codex-api-providers-0.0.6.zip`，点「安装」。请勿选择文件名含 `-source-` 的源码包。也可从「本地目录」导入包含 `manifest.json` 的插件目录。
 3. 确认「Agent 模型与中转」已启用。升级后可继续使用原供应商、密钥、Codex Home 设置、已接入的线路和备份。升级不会自动接管新客户端。手机 Web 可从插件工作区顶部的切页栏打开插件。
 
 CodexHost 0.71.0 的「导入插件」按新安装处理。新旧版的插件 ID 都是 `codex-api-providers`，只停用旧版仍会冲突。遇到 `Host could not install or update the extension` 时，先在「已安装」核对旧版是否还在。
@@ -153,6 +161,6 @@ CodexHost 0.71.0 的「导入插件」按新安装处理。新旧版的插件 ID
 
 - 页面入口为 `page/index.mjs` 与 `page/style.css`，后端为 `backend/index.mjs`，校验逻辑在 `shared/providers.mjs`。Web 和 Desktop 通过 `picker/web.mjs`、`picker/desktop.js` 同步菜单。菜单数据不含密钥。调用权限取自已写入的线路，独立于菜单。
 - 内置 toml-eslint-parser 1.0.3、eslint-visitor-keys、yaml 2.8.3 与 jsonc-parser 3.3.1，许可位于 `backend/vendor/`。
-- 在工作区或源码包根目录执行 `node --test dev/test.mjs dev/providers-test.mjs dev/providers-adapters-test.mjs dev/providers-catalog-test.mjs dev/providers-recover-test.mjs dev/providers-visibility-test.mjs dev/providers-protocols-test.mjs dev/providers-multi-test.mjs dev/providers-multi-http-test.mjs dev/providers-dsh-test.mjs dev/providers-access-test.mjs`，测试采用临时目录、随机端口、模拟账号和本机 API，无需真实密钥。执行 `python dev/build.py` 可重新生成安装包。仅下载插件目录时，直接压缩其内容即可，确保 `manifest.json` 在 ZIP 根目录。
+- 在工作区或源码包根目录执行 `node --test dev/test.mjs dev/providers-test.mjs dev/providers-adapters-test.mjs dev/providers-catalog-test.mjs dev/providers-recover-test.mjs dev/providers-visibility-test.mjs dev/providers-protocols-test.mjs dev/providers-multi-test.mjs dev/providers-multi-http-test.mjs dev/providers-dsh-test.mjs dev/providers-access-test.mjs dev/providers-relay-test.mjs`，测试采用临时目录、随机端口、模拟账号和本机 API，无需真实密钥。执行 `node dev/providers-relay-memory.mjs` 在独立进程复测大请求和 Chat 转换。执行 `python dev/build.py` 可重新生成安装包。仅下载插件目录时，直接压缩其内容即可，确保 `manifest.json` 在 ZIP 根目录。
 - 发布 GitHub Release 时应附带构建好的 `.zip` 资产和更新说明，列出需要的 Codex 版本、协议兼容限制及升级前的备份建议。请勿打包任何运行数据、凭据和备份。
 

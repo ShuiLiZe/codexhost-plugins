@@ -116,19 +116,23 @@ test('fails closed on malformed models or credential text from either snapshot',
 // Only the DOM operations used by the provider form. No browser or host backend.
 class Element {
   children=[];
+  dataset={};
+  getRootNode(){return this.parent?.getRootNode()??this;}
+  contains(node){return !!this.find(n=>n===node);}
+  addEventListener(name,fn){this['on'+name]=fn;}
   classList={toggle(){}};
   append(...nodes){for(const child of nodes)if(child instanceof Element){child.parent=this;this.children.push(child);}}
   replaceChildren(...nodes){this.children=[];this.append(...nodes);}
   remove(){if(this.parent)this.parent.children=this.parent.children.filter(n=>n!==this);}
   setAttribute(key,value){this[key]=value;}
   removeAttribute(key){delete this[key];}
-  querySelector(selector){return this.find(n=>'.'+n.className===selector);}
+  querySelector(selector){return this.find(n=>n.className?.split(' ').some(s=>'.'+s===selector));}
   find(match){
     if(match(this))return this;
     for(const child of this.children){const found=child.find(match);if(found)return found;}
   }
-  showModal(){}
-  close(){this.onclose();}
+  showModal(){this.open=true;}
+  close(){if(this.open){this.open=false;this.onclose();}}
 }
 
 test('Agent page sends valid JSON on the first Host call and on slow read continuations',async t=>{
@@ -150,6 +154,8 @@ test('Agent page sends valid JSON on the first Host call and on slow read contin
 });
 
 test('form stages only checked models, supports undo and explicit enabling, keeps default and draft edits',async t=>{
+  globalThis.matchMedia=()=>({matches:false});
+  t.after(()=>{delete globalThis.matchMedia;});
   globalThis.document={createElement:()=>new Element(),createElementNS:()=>new Element()};
   t.after(()=>{delete globalThis.document;});
   const root=new Element(),calls=[];

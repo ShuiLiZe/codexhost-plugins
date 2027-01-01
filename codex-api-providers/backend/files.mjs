@@ -10,11 +10,11 @@ export const parse = (text, label) => {
   catch { throw new Notice(label + ' 格式损坏，已停止写入。'); }
 };
 
-export async function read(file) {
+export async function read(file,maxBytes=32*1024*1024) {
   try {
     const info = await lstat(file);
     check(info.isFile() && !info.isSymbolicLink(), '拒绝操作链接或非常规文件。');
-    check(info.size <= 32*1024*1024, '目标文件超过 32 MiB，请先检查。');
+    check(info.size <= maxBytes, '目标文件超过 '+(maxBytes/1024/1024)+' MiB，请先检查。');
     const buf = await readFile(file);
     const text = buf.toString('utf8');
     check(Buffer.from(text).equals(buf), '目标文件不是有效的 UTF-8 文本。');
@@ -24,7 +24,7 @@ export async function read(file) {
     throw e;
   }
 }
-async function atomic(file, text) {
+export async function atomic(file, text) {
   if (text == null) { await unlink(file).catch(e=>{if(e.code!=='ENOENT') throw e;}); return; }
   await mkdir(path.dirname(file),{recursive:true,mode:0o700});
   const temp = file + '.' + randomUUID() + '.tmp';

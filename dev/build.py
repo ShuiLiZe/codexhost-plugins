@@ -37,7 +37,10 @@ assert manifest["desktop"]["script"] in files and manifest["desktop"]["script"].
 assert len(files) == len(set(files))
 assert set(files)=={p.relative_to(src).as_posix() for p in src.rglob('*') if p.is_file()}
 css = (src / manifest["page"]["style"]).read_text("utf8")
-assert set(re.findall(r"var\((--[\w-]+)",css)) == {
+referenced = set(re.findall(r"var\((--[\w-]+)",css))
+defined = set(re.findall(r"(--[\w-]+)\s*:",css))
+assert not any(name.startswith("--cx-page-") for name in defined)
+assert referenced - defined == {
     "--cx-page-"+s for s in ("bg","surface","text","text-muted","border","accent","danger","radius")
 }
 name = src.name+"-"+manifest["version"]+".zip"

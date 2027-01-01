@@ -1,11 +1,13 @@
-import {el,check,input,field,toggle,icon,select,note} from './ui.mjs';
+import {el,check,input,field,toggle,icon,select,note,productMark,avatar,tabs,present,feedback} from './ui.mjs';
 import {modelLabel,variableName,inCodex,protocols,providerProtocols,normalizeBaseUrl} from '../shared/providers.mjs';
 import {providerModels,catalogModels} from './models.mjs';
 import {agentsPage} from './agents.mjs';
+import {healthView} from './health.mjs';
 
 export async function mount(root,api) {
   const shell=el('main','cap');
   const top=el('header','top'), nav=el('nav','tabs'), body=el('div','body');
+  nav.setAttribute('aria-label','模型与中转页面');
   const toast=el('div','toast');toast.hidden=true;toast.setAttribute('role','status');
   const file=el('input');file.type='file';file.accept='.json,application/json';file.hidden=true;
   shell.append(top,nav,body,toast,file);root.replaceChildren(shell);
@@ -26,18 +28,18 @@ export async function mount(root,api) {
   };
   function say(text,bad=false) {
     if(closed)return;
-    const box=dialog?.querySelector('.dialog-status')??toast;
-    box.hidden=false;box.textContent=text;box.classList.toggle('bad',bad);
+    const box=dialog?.open?dialog.querySelector('.dialog-status'):toast;
+    feedback(box,text,bad);
     clearTimeout(timer);
     if (box===toast)timer=setTimeout(()=>{toast.hidden=true;},5500);
   }
   async function task(run,button) {
     if (closed||busy)return;
     busy=true;
-    if (button) {button.disabled=true;button.setAttribute('aria-busy','true');}
+    button?.setAttribute('aria-busy','true');
     try {await run();}
     catch(e){say(e?.message || '操作失败，请重试。',true);}
-    finally {busy=false;if (button){button.disabled=false;button.removeAttribute('aria-busy');}}
+    finally {busy=false;button?.removeAttribute('aria-busy');}
   }
   function btn(label,symbol,run,cls='',compact=false) {
     const b=el('button',cls+(compact?' compact':''),symbol?icon(symbol):null,compact?null:label);
@@ -48,18 +50,28 @@ export async function mount(root,api) {
   const actions=(...parts)=>el('div','actions',...parts);
   const head=(title,desc,...rest)=>el('div','section-head',el('div','',el('h3','',title),desc?note(desc):null),...rest);
   const ui={btn,line,actions,head,modal,task,discard,say};
-  function modal(title,contents,confirm,run,warning=false) {
+  function modal(title,contents,confirm,run,warning=false,symbol=warning?'warning':'settings',cancelLabel='取消',actionIcon=warning?symbol:'save') {
     dialog?.close();
-    const d=el('dialog','cap-dialog');dialog=d;
-    const msg=el('div','dialog-status');msg.hidden=true;msg.setAttribute('role','alert');
+    const d=el('dialog','cap-dialog sheet'+(warning?' caution':''));dialog=d;
+    const msg=el('div','dialog-status feedback');msg.hidden=true;msg.setAttribute('role','alert');
+    d.addEventListener('input',()=>{msg.hidden=true;});
     const close=()=>d.close();
-    const ok=btn(confirm,warning?'trash':'save',async()=>{if(await run()!==false)close();},warning?'critical':'primary');
-    d.append(line(el('h2','',title),btn('关闭','close',close,'plain',true)),
-      el('div','dialog-content',contents),msg,actions(btn('取消',null,close),ok));
+    const ok=btn(confirm,actionIcon,async()=>{
+      msg.hidden=true;
+      if(await run()!==false)close();
+    },warning?'critical':'primary');
+    const cancel=btn(cancelLabel,null,close);
+    const content=el('div','dialog-content sheet-body',contents);
+    if(warning)cancel.autofocus=true;
+    else if(!matchMedia('(pointer: coarse)').matches) {
+      const first=content.querySelector('input:not([type=checkbox]):not([readonly]):not(:disabled)');
+      if(first)first.autofocus=true;
+    }
+    d.append(el('div','line sheet-head',el('span','sheet-icon',icon(symbol)),el('h2','',title),btn('关闭','close',close,'plain',true)),
+      content,msg,el('div','actions sheet-actions',cancel,ok));
     d.setAttribute('aria-label',title);
     d.oncancel=e=>{if(busy)e.preventDefault();};
-    d.onclose=()=>{if(dialog===d)dialog=null;d.remove();};
-    shell.append(d);d.showModal();
+    present(shell,d,()=>{if(dialog===d)dialog=null;});
     return ok;
   }
   function discard(next) {
@@ -98,17 +110,31 @@ export async function mount(root,api) {
     agentsPage({body,ui,call,providers,bindings,revision,agentId,visible,message,source:providers.find(p=>p.id===agentProvider),
       selectId:id=>{agentId=id;},mark:value=>{dirty=value;},go,create,
       reload:async text=>{dirty=false;accept(await call('listProviders'));await render(false,text);}})
-      .catch(e=>{if(visible){body.replaceChildren(el('div','panel',note(e.message),btn('重试','refresh',()=>render())));}});
+      .catch(e=>{if(visible()){body.replaceChildren(el('div','panel',note(e.message),btn('重试','refresh',()=>render())));}});
   }
   function chrome() {
-    top.replaceChildren(el('div','title',el('div','mark',icon('stack')),el('div','',el('h1','','Agent 模型与中转'),
+    if(!top.childElementCount)top.append(el('div','title',productMark(),el('div','',el('h1','','Agent 模型与中转'),
       note('为每个 Agent 选择可用模型和中转'))),
       actions(btn('导入','upload',()=>discard(()=>{file.value='';file.click();})),
         btn('导出','download',exportData),btn('新增供应商','plus',()=>discard(create),'primary')));
-    nav.replaceChildren(...[['providers','供应商','network'],['agents','Agent','stack'],['config','Codex 配置','settings']].map(([id,name,key])=>{
+    const buttons=[['providers','供应商','server'],['agents','Agent','bot'],['config','Codex 配置','settings']].map(([id,name,key])=>{
       const item=btn(name,key,async()=>{if(id!==tab)await discard(()=>go(id));},'tab');
+      if(id==='config')item.replaceChildren(icon(key),el('span','',el('span','config-prefix','Codex '),'配置'));
       item.setAttribute('aria-pressed',String(id===tab));return item;
-    }),el('span','grow'),btn('刷新','refresh',()=>discard(()=>load()),'plain',true));
+    });
+    const health=btn('中转状态','test',status,'plain relay-button');
+    health.replaceChildren(icon('test'),el('span','','中转状态'));
+    tabs(nav,[...buttons,el('span','grow'),health,btn('刷新','refresh',()=>discard(()=>load()),'plain',true)]);
+  }
+  async function status() {
+    const content=el('div','relay-health');
+    async function update(){
+      const data=await call('getRelayHealth');
+      content.replaceChildren(...healthView(data));
+      return false;
+    }
+    modal('本机中转状态',content,'刷新状态',update,false,'test','完成','refresh');
+    await update();
   }
   async function exportData() {
     const data=await call('exportProviders');
@@ -133,7 +159,7 @@ export async function mount(root,api) {
         const result=await call('importProviders',{revision,payload,choices});
         accept(result);choose(current);tab='providers';renderProviders();
         dialog.close();dialog=null;say('新增 '+result.added+'，覆盖 '+result.overwritten+'，跳过 '+result.skipped+'。');
-      });
+      },false,'upload');
   });
   function renderProviders() {
     chrome();
@@ -141,7 +167,7 @@ export async function mount(root,api) {
     for (const p of providers) {
       const item=btn(p.name,null,()=>discard(()=>{choose(p.id);renderProviders();}),'provider');
       item.setAttribute('aria-pressed',String(p.id===current));
-      item.replaceChildren(line(el('b','',p.name),el('span','state'+(p.enabled?' on':''),p.enabled?'已启用':'已停用')),
+      item.replaceChildren(line(avatar(p.id),el('b','',p.name),el('span','state'+(p.enabled?' on':''),p.enabled?'已启用':'已停用')),
         el('span','url',p.baseUrl),el('span','meta',el('code','',p.extraProtocols?.length?providerProtocols(p).length+' 种协议':p.wireApi),p.models.filter(m=>m.enabled).length+' / '+p.models.length+' 个模型'));
       side.append(item);
     }
@@ -166,7 +192,7 @@ export async function mount(root,api) {
     const activeProvider=side.querySelector('[aria-pressed=true]');
     if (activeProvider&&side.scrollWidth>side.clientWidth) side.scrollLeft=activeProvider.offsetLeft-side.offsetLeft-4;
     if (!draft) {
-      editor.append(el('div','empty',icon('network'),el('h2','','添加第一家供应商'),note('准备好接口地址和 API Key，即可拉取模型并测试连接。'),btn('新增供应商','plus',create,'primary')));
+      editor.append(el('div','empty',el('span','empty-icon',icon('network')),el('h2','','添加第一家供应商'),note('准备好接口地址和 API Key，即可拉取模型并测试连接。'),btn('新增供应商','plus',create,'primary')));
       return;
     }
     const p=draft;
@@ -191,7 +217,7 @@ export async function mount(root,api) {
     const auto=check('自动补齐 /v1',p.autoV1!==false);
     const codex=check('同步到 Codex',p.codexEnabled!==false);
     const limit=check('限制可用模型',p.restrictModels===true);
-    const advanced=el('details','advanced',el('summary','','连接选项'),
+    const advanced=el('details','advanced',el('summary','',icon('settings'),'连接选项'),
       el('div','options',toggle('自动补齐 /v1',auto),toggle('加入 Codex 同步范围',codex),toggle('限制可用模型',limit),
         toggle('需要 OpenAI 登录',auth),p.hasApiKey?toggle('清除原密钥',clear):null),
       note(multi?.active?'多中转仅转发已启用的模型。需要 OpenAI 登录的供应商无法加入多中转。':
@@ -281,7 +307,7 @@ export async function mount(root,api) {
     function useForAgents() {
       if(editing&&!dirty)return go('agents',true);
       modal('保存供应商并选择 Agent？',note('先保存当前表单。选择 Agent 并确认接入后，才会写入客户端配置。'),
-        '保存并继续',async()=>{await save(false);await go('agents',true);});
+        '保存并继续',async()=>{await save(false);await go('agents',true);},false,'bot');
     }
     async function pull() {
       if(dirty||!editing)await save(false);
@@ -306,7 +332,7 @@ export async function mount(root,api) {
           }
           if(!draft.models.some(m=>m.enabled&&m.id===draft.defaultModel))draft.defaultModel=draft.models.find(m=>m.enabled)?.id??'';
           dirty=true;renderProviders();
-        });
+        },false,'cube');
     }
     async function test() {
       if(dirty||!editing)throw new Error('请先保存供应商，再测试连接。');
@@ -328,9 +354,10 @@ export async function mount(root,api) {
       modal('删除 '+p.name+'？',note('将删除插件中的供应商和密钥。请在 Agent 页核对已接入的型号。'+
         (linked.length?'以下 Agent 的中转将停止转发，请另选线路或解除接入。'+linked.map(b=>b.agent).join('、'):'')),'删除',async()=>{
         accept(await call('deleteProvider',{revision,id:current}));choose('');renderProviders();
-      },true);
+        dialog.close();say('供应商已删除。');
+      },true,'trash');
     }
-    editor.append(line(el('div','heading',heading,toggle('启用',enabled),dirtyFlag),
+    editor.append(line(el('div','heading',editing?avatar(p.id):null,heading,toggle('启用',enabled,true),dirtyFlag),
       actions(btn('用于 Agent','arrow',useForAgents),
         editing?btn('复制','copy',duplicate,'plain'):null,editing?btn('删除','trash',remove,'danger plain'):null)),
       el('div','grid',field('名称',name),field('供应商 ID',id),field('Base URL',url),field('API Key',key),
@@ -338,7 +365,7 @@ export async function mount(root,api) {
       el('div','options',el('span','','其他协议（可选）'),...extras.map(entry=>entry.row)),extraHelp,
       advanced,help,
       ...(linked.length?[note('已关联 '+linked.map(b=>b.agent+' · '+protocols[b.wireApi]).join('、')+'。停用或删除会在保存后停止相应模型的转发。'),impact]:[]),
-      el('section','models',head('模型目录','停用保留设置，删除移出此线路。保存供应商后生效。',
+      el('section','models',head([icon('cube'),'模型目录'],'停用保留设置，删除移出此线路。保存供应商后生效。',
         actions(btn('手动添加','plus',models.add),btn('拉取模型','refresh',pull),
           editing?btn('恢复模型','back',recover):null,models.undo)),modelBox),
       ...(testWire?[field('测试协议',testWire,'test-wire')]:[]),
@@ -360,7 +387,7 @@ export async function mount(root,api) {
     const savePath=async()=>{
       await call('saveSettings',{codexHome:folder.value});dirty=false;await renderConfig();say('目录设置已保存。');
     };
-    const save=btn('保存路径',null,()=>edited||catalogEdits?discard(savePath):savePath());
+    const save=btn('保存路径','save',()=>edited||catalogEdits?discard(savePath):savePath());
     const pathHint=note('核对宿主机目录。留空使用默认路径。');
     const paths=el('section','panel',el('h3','','Codex Home'),pathHint,el('div','path',folder,save));
     body.replaceChildren(paths);
@@ -451,7 +478,7 @@ export async function mount(root,api) {
         note(conf.backup.files.join('、'))],'恢复上一版',async()=>{
           const result=await call('restoreBackup',{time:conf.backup.time});dirty=false;await renderConfig();
           dialog.close();dialog=null;restart('已恢复。',result.menuWarning);
-        },true);
+        },true,'back');
     };
     const backup=btn('恢复上一版','back',restore);backup.disabled=!conf.backup;
     const review=btn('预览配置差异','arrow',preview,'primary');
@@ -476,8 +503,14 @@ export async function mount(root,api) {
       });
     } catch(e){box.replaceChildren(el('div','warning',e.message));}
   }
-  chrome();
-  await task(load);
+  async function start() {
+    body.replaceChildren(note('正在读取供应商…'));
+    try {await load();}
+    catch(e) {
+      if(!closed)body.replaceChildren(el('div','panel',note(e.message||'读取供应商失败。'),btn('重试','refresh',start)));
+    }
+  }
+  await task(start);
   return cleanup;
 }
 

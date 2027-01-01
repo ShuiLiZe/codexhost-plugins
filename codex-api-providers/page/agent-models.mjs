@@ -90,7 +90,8 @@ export function modelChecklist(parent,ui,{items,defaults=[],wires=[],source,mark
     function update() {
       const checked=includes(m);
       const label=checked?'删除':m.applied?'撤销':'添加';
-      action.textContent=label;action.title=label;action.setAttribute('aria-label',label+' '+m.id);
+      action.replaceChildren(icon(checked?'trash':m.applied?'undo':'plus'),label);
+      action.title=label;action.setAttribute('aria-label',label+' '+m.id);
       action.classList.toggle('danger',checked);
       badge.textContent=checked!==m.applied?(checked?'待添加':'待删除'):
         m.pending?'待重载':checked&&referenced.has(m.id)?'默认':'';
@@ -106,7 +107,7 @@ export function modelChecklist(parent,ui,{items,defaults=[],wires=[],source,mark
   }
   function header(m) {
     const wire=choices.get(m.provider);
-    const head=el('div','keep-source',el('span','',m.source));
+    const head=el('div','keep-source',el('span','',icon(m.provider?'network':'terminal'),m.source));
     if(wire?.options.length>1) {
       const picker=select('中转协议 '+m.source,wire.options.map(k=>[k,protocols[k]]),wire.value);
       picker.onchange=()=>{wire.value=picker.value;summary();};
@@ -135,7 +136,7 @@ export function modelChecklist(parent,ui,{items,defaults=[],wires=[],source,mark
     pager.replaceChildren();
     if(pages>1) {
       const move=step=>{page+=step;render();list.scrollIntoView({block:'start'});};
-      const prev=btn('上一页',null,()=>move(-1)),next=btn('下一页',null,()=>move(1));
+      const prev=btn('上一页','prev',()=>move(-1)),next=btn('下一页','next',()=>move(1));
       prev.disabled=!page;next.disabled=page===pages-1;
       pager.append(prev,note((page+1)+' / '+pages),next);
     }
