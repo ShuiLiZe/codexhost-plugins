@@ -1,0 +1,807 @@
+/* The host supplies the eight --cx-page-* tokens in both light and dark mode. */
+.mg,.mg *,.mg *::before,.mg *::after {box-sizing:border-box}
+.mg {display:block;position:relative;container-type:inline-size;isolation:isolate;overflow:visible;
+  width:100%;height:auto;min-height:100%;padding:clamp(14px,2.35vw,34px);font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif;
+  color:var(--cx-page-text);background:var(--cx-page-bg);text-align:left;overflow-wrap:anywhere}
+.mg [hidden],.mg .linkslot:empty,.mg .linked:empty,.mg .quickHint:empty,.mg .quick>p:empty,.mg .pager:empty,
+.mg .selectedModels:empty,.mg .whatIf:empty,.mg .hookPreview:empty,.mg .recentTask:empty,.mg .offlineResult:empty {display:none!important}
+.mg :is(.header,.workspace,.nav,footer) {max-width:1170px;margin-inline:auto}
+.mg :is(h1,h2,h3,p,ol) {margin:0;color:inherit}
+.mg h1 {font-size:22px;letter-spacing:-.5px;font-weight:680}
+.mg h2 {font-size:18px;font-weight:650}
+.mg h3 {font-size:14px;font-weight:630}
+.mg :is(.note,small,.endpoint) {font-size:12px;font-weight:400;line-height:1.65;color:var(--cx-page-text-muted)}
+.mg code,.mg time {font:12px/1.55 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;white-space:normal}
+.mg svg {display:block;flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.mg ol {padding-left:20px;font-size:13px;line-height:1.85}
+.mg :is(.line,.row,.header,.nav,.badge,.checks,.summary,.warning,footer,.toggle,.weak,.win,.searchBar,.switchRail) {
+  display:flex;align-items:center;min-width:0;gap:10px}
+.mg :is(.line,.header) {justify-content:space-between}
+.mg :is(.line,.row,.header,.checks,footer,.summary) {flex-wrap:wrap}
+.mg :is(.line,.row,.header,.summary)>div {min-width:0}
+.mg :is(.detail,.quick,.quickSide,.quickQueue,.form,.linked,.linkslot,.quickHint,.sample,.grid,.samples,.historyView,
+  .compareBody,.compareEntry,.demoPanel,.demoBody,.offlineResult,.simulator,.simRows,.ranking,.scanStudio,.trend,.hookPreview,.hookControls,
+  .policy,.floorControls,.simSample,.reportList,.scopeList) {display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:12px}
+.mg .card {padding:22px;min-width:0;background:var(--cx-page-surface);border:1px solid var(--cx-page-border);
+  border-radius:var(--cx-page-radius);box-shadow:0 2px 6px color-mix(in srgb,var(--cx-page-text) 2%,transparent)}
+.mg .empty {display:grid;justify-items:center;align-content:center;min-height:180px;padding:12px;gap:10px;text-align:center}
+.mg .empty>svg,.mg .failureIcon {display:grid;place-items:center;width:44px;height:44px;padding:9px;
+  background:color-mix(in srgb,var(--cx-page-accent) 8%,transparent);color:var(--cx-page-accent);border-radius:14px}
+.mg footer {padding:17px 2px;color:var(--cx-page-text-muted)}
+.mg footer .note {flex:1;min-width:min(175px,90%)}
+.mg :is(button,input,textarea,select) {min-width:0;max-width:100%;margin:0;font:inherit;font-size:13px;color:inherit;letter-spacing:normal}
+.mg button {display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;line-height:18px;padding:8px 12px;
+  background:var(--cx-page-surface);border:1px solid var(--cx-page-border);border-radius:calc(var(--cx-page-radius)*.72);
+  cursor:pointer;touch-action:manipulation;font-weight:560;white-space:nowrap;box-shadow:none;transition:background .15s,color .15s,border-color .15s}
+.mg button.plain,.mg button.tab {border-color:transparent;background:transparent;color:var(--cx-page-text-muted);padding:7px 9px}
+.mg button.mini {padding:6px;min-width:36px;flex:none}
+.mg button:hover:not(:disabled) {background:color-mix(in srgb,var(--cx-page-accent) 6%,var(--cx-page-surface));
+  border-color:color-mix(in srgb,var(--cx-page-accent) 42%,var(--cx-page-border))}
+.mg button.primary,.mg button.danger {color:var(--cx-page-bg);background:var(--cx-page-accent);border-color:transparent}
+.mg button.danger {background:var(--cx-page-danger)}
+.mg button.primary:hover:not(:disabled) {background:var(--cx-page-accent);filter:brightness(.94)}
+.mg button.danger:hover:not(:disabled) {background:var(--cx-page-danger);filter:brightness(.94)}
+.mg button:disabled,.mg .unavailable {cursor:not-allowed;opacity:.53}
+.mg :is(button,input,textarea,select,summary):focus-visible {outline:2px solid var(--cx-page-accent);outline-offset:2px}
+.mg button.chosen {border-color:color-mix(in srgb,var(--cx-page-accent) 73%,var(--cx-page-border));
+  background:color-mix(in srgb,var(--cx-page-accent) 6%,var(--cx-page-surface))}
+.mg .header>.row:first-child {flex-wrap:nowrap;gap:13px}
+.mg .brand {display:grid;place-items:center;flex:none;width:46px;height:46px;color:var(--cx-page-accent);
+  background:color-mix(in srgb,currentColor 10%,transparent);border-radius:14px}
+.mg .nav {margin-block:19px 20px;gap:26px;border-bottom:1px solid var(--cx-page-border)}
+.mg button.tab {border:none;border-radius:0;padding:11px 2px;font-size:14px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.mg button.tab[aria-pressed=true],.mg button.tab:hover:not(:disabled) {background:transparent;color:var(--cx-page-accent);border-color:var(--cx-page-accent)}
+.mg .navCount {min-width:19px;font-size:11px;font-weight:600;text-align:center;background:color-mix(in srgb,currentColor 9%,transparent);border-radius:6px}
+.mg .toast {position:fixed;z-index:99;bottom:max(25px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  padding:12px 18px;width:max-content;max-width:90%;border:1px solid var(--cx-page-border);border-radius:var(--cx-page-radius);
+  background:var(--cx-page-surface);box-shadow:0 8px 35px color-mix(in srgb,var(--cx-page-text) 14%,transparent);pointer-events:none}
+.mg .badge {width:fit-content;font-size:11.5px;font-weight:550;line-height:1.5;flex:none;padding:4px 9px;gap:5px;border-radius:30px;
+  color:var(--cx-page-text-muted);background:color-mix(in srgb,currentColor 8%,transparent);white-space:nowrap}
+.mg .badge::before {content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.mg :is(.match,.running,.related,.demoLink,.defaultModel) {color:var(--cx-page-accent)}
+.mg :is(.blocked,.severe,.error,.replay,.low,.bad,.alert,.warning,.weak) {color:var(--cx-page-danger)}
+.mg .summary,.mg .warning,.mg .replayAlert {padding:12px 15px;border-radius:calc(var(--cx-page-radius)*.85);font-size:13px}
+.mg .summary {background:color-mix(in srgb,var(--cx-page-accent) 7%,transparent)}
+.mg .warning,.mg .replayAlert {background:color-mix(in srgb,var(--cx-page-danger) 7%,transparent)}
+.mg .summary>svg {color:var(--cx-page-accent);width:21px;height:21px}
+.mg .workspace>.warning,.mg .batch,.mg .taskFilter {margin-bottom:15px}
+.mg .batch>div {flex:1;min-width:145px}
+.mg .switchRail {gap:3px;background:color-mix(in srgb,var(--cx-page-text) 5%,transparent);padding:3px;border-radius:calc(var(--cx-page-radius)*.8)}
+.mg button.rail {flex:1;min-height:31px;padding:5px 11px;border:none;color:var(--cx-page-text-muted);background:transparent;font-size:12px}
+.mg button.rail[aria-pressed=true] {color:var(--cx-page-accent);background:var(--cx-page-surface);
+  box-shadow:0 1px 4px color-mix(in srgb,var(--cx-page-text) 11%,transparent)}
+
+/* Forms and reports share the same accessible, scrollable dialog. */
+.mg .popup {margin:auto;padding:21px;width:min(625px,94vw);max-width:calc(100vw - 20px);max-height:90vh;max-height:90dvh;
+  overflow:hidden;overscroll-behavior:contain;color:var(--cx-page-text);background:var(--cx-page-surface);
+  border:1px solid var(--cx-page-border);border-radius:var(--cx-page-radius);box-shadow:0 15px 80px color-mix(in srgb,var(--cx-page-text) 13%,transparent)}
+.mg .popup[open] {display:flex;flex-direction:column;animation:mg-reveal .2s ease-out}
+.mg .popup::backdrop {background:color-mix(in srgb,var(--cx-page-text) 24%,transparent);backdrop-filter:blur(4px)}
+.mg .popup>.line,.mg .popup>.row {flex:none}
+.mg .popup>.line {flex-wrap:nowrap}
+.mg .popup>.line h2 {min-width:0;flex:1}
+.mg .dialogBody {display:flex;flex-direction:column;gap:13px;margin-block:12px 17px;padding:4px;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain}
+.mg .dialogBody>* {min-width:0;flex:none}
+.mg .popup>.row {padding-top:15px;justify-content:flex-end;border-top:1px solid var(--cx-page-border)}
+.mg .alert {max-height:18dvh;overflow:auto;padding-bottom:12px}
+.mg .field {display:grid;gap:6px;grid-template-columns:minmax(0,1fr);min-width:0;font-size:13px;font-weight:510}
+.mg :is(input:not([type=checkbox]),select,textarea) {height:39px;width:100%;padding:8px 11px;background:var(--cx-page-bg);
+  border:1px solid var(--cx-page-border);border-radius:calc(var(--cx-page-radius)*.65);text-overflow:ellipsis;font-weight:400}
+.mg select {cursor:pointer}
+.mg textarea {min-height:100px;height:108px;resize:vertical;line-height:1.65;white-space:pre-wrap}
+.mg textarea:read-only {color:var(--cx-page-text-muted)}
+.mg input[type=checkbox] {width:16px;height:16px;flex:none;cursor:pointer;accent-color:var(--cx-page-accent)}
+.mg input[type=range] {padding:0;border:none;accent-color:var(--cx-page-accent);cursor:pointer;background:transparent}
+.mg .grid {grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+.mg .checks {flex-wrap:wrap;gap:12px;min-height:38px}
+.mg .toggle {font-size:13px;gap:8px;cursor:pointer;touch-action:manipulation}
+.mg .separator {border-top:1px solid var(--cx-page-border)}
+.mg .linkslot {gap:5px}
+.mg .samples {grid-template-columns:repeat(3,minmax(0,1fr))}
+.mg .sample {gap:9px;padding:14px;border:1px solid var(--cx-page-border);border-radius:var(--cx-page-radius);align-content:start}
+.mg .offlineResult {border-top:1px solid var(--cx-page-border);padding-top:18px;scroll-margin:12px}
+.mg .override summary,.mg .scope summary {cursor:pointer;color:var(--cx-page-accent);font-size:13px;padding-block:7px}
+.mg .override[open] summary,.mg .scope[open] summary {margin-bottom:5px}
+
+/* Agent catalogue and selection */
+.mg .quickLayout {display:grid;grid-template-columns:minmax(0,1fr) clamp(286px,30%,358px);align-items:start;gap:18px}
+.mg .quickSide {position:sticky;top:0}
+.mg .quickQueue {gap:14px;overflow:hidden;background:linear-gradient(165deg,color-mix(in srgb,var(--cx-page-accent) 6%,var(--cx-page-surface)),var(--cx-page-surface) 52%)}
+.mg .emptyQueue {display:grid;justify-items:center;align-content:center;text-align:center;padding:26px 4px 7px;gap:8px}
+.mg .emptyQueue h3 {font-size:16px;margin-top:21px}
+.mg .emptyQueue button {min-height:32px;color:var(--cx-page-accent)}
+.mg .groupFilters {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}
+.mg .searchBar>svg {color:var(--cx-page-text-muted)}
+.mg .searchBar>input {flex:1;min-width:0}
+.mg .modelActions {margin-block:-4px;gap:4px}
+.mg .modelActions button {font-size:12px}
+.mg .modelActions button.picked {color:var(--cx-page-accent)}
+.mg .quickControls {display:grid;gap:8px;min-width:0;padding-top:14px;border-top:1px solid var(--cx-page-border)}
+.mg .quickControls>.row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:4px}
+.mg .quickControls button {padding-inline:6px}
+.mg .quickControls .plain {padding:2px 7px;min-height:28px;font-size:12px}
+.mg .chosenCount {font-size:15px;font-variant-numeric:tabular-nums;color:var(--cx-page-accent)}
+.mg .selectedModels {display:grid;gap:6px;max-height:40dvh;overflow:auto;padding:2px}
+.mg button.chip,.mg button.recentOpen {justify-content:space-between;text-align:left;white-space:normal;width:100%;gap:8px;padding:10px 12px}
+.mg button.chip>span,.mg button.recentOpen>div {min-width:0}
+.mg button.chip>svg,.mg button.recentOpen>svg {color:var(--cx-page-text-muted)}
+.mg button.recentOpen {padding:15px 18px;border-radius:var(--cx-page-radius)}
+.mg .recentOpen b {display:block;margin-block:3px;font-size:14px}
+.mg .externalBox {padding:13px 16px;text-align:center}
+.mg .externalBox button {white-space:normal;color:var(--cx-page-accent)}
+.mg .modelList {display:grid;min-width:0;grid-template-columns:minmax(0,1fr);gap:7px}
+.mg .modelChoice {display:grid;min-width:0;align-items:center;gap:12px;grid-template-columns:auto minmax(0,1fr) minmax(0,.85fr);
+  padding:13px 14px;cursor:pointer;border:1px solid var(--cx-page-border);border-radius:calc(var(--cx-page-radius)*.8);
+  touch-action:manipulation;overflow-wrap:anywhere;transition:background .16s,border-color .16s}
+.mg .modelChoice:is(.picked,:focus-within) {background:color-mix(in srgb,var(--cx-page-accent) 5%,transparent);border-color:var(--cx-page-accent)}
+.mg .modelChoice:hover {border-color:color-mix(in srgb,var(--cx-page-accent) 66%,var(--cx-page-border))}
+.mg .choiceTitle,.mg .choiceInfo {display:grid;min-width:0;gap:3px}
+.mg .choiceTitle code {color:var(--cx-page-text-muted)}
+.mg .choiceTitle .row {gap:4px 8px}
+.mg .choiceInfo {text-align:right;font-size:12px}
+.mg .choiceTitle small {font-size:11px;font-weight:590}
+.mg .pager button {font-size:12px}
+
+/* Monitoring */
+.mg .taskFilter {display:flex;align-items:center;justify-content:flex-end;gap:10px;max-width:450px}
+.mg .taskFilter select {flex:1;min-width:0}
+.mg .lookupActions {display:flex;align-items:center;gap:2px;flex:none}
+.mg .lookupResults {display:grid;gap:6px;grid-template-columns:minmax(0,1fr);min-width:0;
+  max-height:52dvh;overflow:auto;padding:3px;overscroll-behavior:contain}
+.mg button.lookupItem {min-height:56px;white-space:normal;text-align:left;justify-content:space-between}
+.mg button.lookupItem div {min-width:0;flex:1}
+.mg button.lookupItem svg {color:var(--cx-page-accent)}
+.mg button.lookupItem b {display:block;margin-bottom:3px}
+.mg .metrics,.mg .rules,.mg .reportStats,.mg .steps,.mg .layout {display:grid;gap:14px;min-width:0}
+.mg .metrics {grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:17px}
+.mg button.tile {display:flex;justify-content:space-between;padding:14px 18px;font-size:13px;color:var(--cx-page-text-muted);
+  border-radius:var(--cx-page-radius)}
+.mg .tile strong {font-size:23px;font-weight:620;line-height:1.2;color:var(--cx-page-text);font-variant-numeric:tabular-nums}
+.mg .tile.chosen,.mg .tile.chosen strong {color:var(--cx-page-accent)}
+.mg .layout {grid-template-columns:clamp(246px,27%,315px) minmax(0,1fr);gap:18px;align-items:start}
+.mg .task-switch {display:none;min-width:0}
+.mg .tasks {display:grid;gap:9px;max-height:80dvh;overflow:auto;position:sticky;top:0;min-width:0;padding:2px}
+.mg button.task {display:grid;justify-items:stretch;grid-template-columns:minmax(0,1fr);gap:9px;
+  text-align:left;white-space:normal;border-radius:var(--cx-page-radius);padding:14px 16px}
+.mg .task b {font-size:14px;min-width:0;flex:1}
+.mg .task[aria-pressed=true] b {color:var(--cx-page-accent)}
+.mg .task .note {font-size:11px}
+.mg .task code {color:var(--cx-page-text-muted)}
+.mg .detail {gap:16px}
+.mg .detail>.line:first-child>.row {gap:2px}
+.mg .detail>.line:first-child>div:first-child {flex:1}
+.mg .endpoint {margin-top:5px}
+.mg .ident {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:16px;align-items:center;
+ padding:14px 16px;border-radius:var(--cx-page-radius);background:color-mix(in srgb,var(--cx-page-text) 4%,transparent)}
+.mg .ident code {font-size:14px;font-weight:600}
+.mg .ident>svg {color:var(--cx-page-text-muted)}
+.mg .rules,.mg .reportStats,.mg .steps {grid-template-columns:repeat(3,minmax(0,1fr))}
+.mg .rules,.mg .reportStats {padding-block:14px;border-block:1px solid var(--cx-page-border)}
+.mg .rules>div+div,.mg .reportStats>div+div {border-left:1px solid var(--cx-page-border);padding-left:15px}
+.mg .rules b,.mg .reportStats strong {display:block;margin-block:4px;font-size:14px}
+.mg .reportStats strong {font-size:19px;font-variant-numeric:tabular-nums}
+.mg .failure {display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding-block:5px}
+.mg .failure>div:nth-child(2) {flex:1;min-width:min(182px,100%)}
+.mg .failureIcon {color:var(--cx-page-danger);background:color-mix(in srgb,currentColor 6%,transparent);flex:none}
+.mg .failureIcon svg {width:23px;height:23px}
+.mg .failure h3 {margin-bottom:3px}
+.mg .taskReportActions {gap:3px;justify-content:flex-end;margin-block:-7px}
+.mg .taskReportActions button {font-size:12px;color:var(--cx-page-accent)}
+/* Confidence controls */
+.mg .guardBar,.mg .rulePreview,.mg .hookControls,.mg .floorControls,.mg .scanStudio {
+  padding:13px 15px;border:1px solid var(--cx-page-border);border-radius:var(--cx-page-radius)}
+.mg .guardBar,.mg .floorControls,.mg .rulePreview,.mg .scanStudio {
+  background:color-mix(in srgb,var(--cx-page-accent) 5%,var(--cx-page-surface))}
+.mg .guardBar {gap:8px;padding:10px 14px}
+.mg .guardBar .note {margin-top:2px}
+.mg .guardBar button,.mg .policy h3,.mg .limitValue,.mg .rulePreview strong {color:var(--cx-page-accent)}
+.mg .policy,.mg .floorControls,.mg .hookControls,.mg .hookPreview,.mg .rulePreview {
+  display:grid;grid-template-columns:minmax(0,1fr);gap:9px;min-width:0;font-size:13px}
+.mg .policy>h3,.mg .policy h3 {display:flex;align-items:center;gap:6px}
+.mg .policy>.line {gap:6px}
+.mg .policy>.line .toggle {font-weight:600}
+.mg .rulePreview {gap:3px;border:none}
+.mg .hookPreview:empty {display:none}
+.mg .hookPreview {padding-top:10px;border-top:1px solid var(--cx-page-border)}
+.mg .hookPreview code {max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
+.mg .hookControls button {font-size:12px}
+.mg .hookControls>.line {gap:2px}
+.mg .limitValue {font-size:24px;font-variant-numeric:tabular-nums;line-height:1}
+.mg .rangePair {display:grid;grid-template-columns:minmax(0,1fr) 85px;align-items:center;gap:12px}
+.mg .rangePair input[type=range] {padding:0;border:0;accent-color:var(--cx-page-accent);cursor:pointer;background:transparent}
+.mg .presets {display:grid;gap:6px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.mg button.preset {padding:5px 2px;font-size:12px;min-height:34px}
+.mg button.preset[aria-pressed=true] {background:var(--cx-page-accent);color:var(--cx-page-bg);border-color:transparent}
+
+.mg .scopeList {gap:4px;max-height:43dvh;overflow:auto;padding:3px}
+.mg .scopeChoice,.mg .policyTarget {display:flex;gap:12px;align-items:center;justify-content:space-between;padding:11px 0;font-size:13px}
+.mg .policyTarget {padding-top:0;border-bottom:1px solid var(--cx-page-border)}
+.mg .scopeChoice>span {flex:1;min-width:0}
+.mg label.scopeChoice {border-bottom:1px solid var(--cx-page-border);cursor:pointer}
+.mg .scopeChoice small {flex:none}
+.mg .scopeChoice:has(:checked) b {color:var(--cx-page-accent)}
+.mg .simSample,.mg .simulator {padding:13px 15px;border-radius:var(--cx-page-radius);background:color-mix(in srgb,var(--cx-page-text) 4%,transparent);
+  gap:8px;font-size:13px}
+.mg .simulator {background:color-mix(in srgb,var(--cx-page-accent) 6%,var(--cx-page-surface));gap:5px}
+.mg .simRows {gap:7px}
+.mg .simMode {display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 1fr auto;gap:8px;font-variant-numeric:tabular-nums}
+.mg .simMode strong {text-align:right}
+.mg .simMode b {background:color-mix(in srgb,currentColor 7%,transparent);padding:2px 11px;border-radius:20px;font-size:12px}
+.mg .simMode b:not(.low) {color:var(--cx-page-accent)}
+.mg .simStrip {display:flex;align-items:center;gap:4px}
+.mg .simStrip i {flex:1;min-width:0;max-width:42px;height:11px;border-radius:4px;background:var(--cx-page-accent)}
+.mg .simStrip i.hit {background:var(--cx-page-danger)}
+.mg .simStrip i.na {background:var(--cx-page-border)}
+.mg .whatIf>.note {padding:9px 11px;border:1px dashed var(--cx-page-border);border-radius:var(--cx-page-radius)}
+.mg .replayAlert .row {color:var(--cx-page-danger);margin-bottom:5px}
+.mg .replayAlert p {margin-top:3px}
+.mg .demoWait {display:grid;justify-items:center;gap:29px;padding-block:50px}
+.mg .reportMeta code {display:block;margin-bottom:4px}
+.mg .demoBody>.line button {font-size:12px}
+.mg .demoPanel>.note {min-height:20px}
+.mg .popup[open]:has(.demoPanel) {height:min(90dvh,990px)}
+.mg .popup:has(.demoPanel) .dialogBody {flex:1}
+.mg .reportStats {border-top:0;padding-top:1px}
+
+/* Progress and fingerprint */
+.mg .printArt {position:relative;isolation:isolate;display:grid;place-items:center;flex:none;width:74px;height:74px;color:var(--cx-page-accent)}
+.mg .ridge {width:100%;height:100%;stroke-width:3.4;stroke:currentColor}
+.mg .brandPrint {width:32px;height:32px}
+.mg .brandPrint .ridge {stroke-width:4.3}
+.mg .ridge path {stroke-dasharray:1;animation:mg-write .9s ease-out both}
+.mg .ridge path:nth-child(2) {animation-delay:55ms}
+.mg .ridge path:nth-child(3) {animation-delay:110ms}
+.mg .ridge path:nth-child(4) {animation-delay:165ms}
+.mg .ridge path:nth-child(5) {animation-delay:220ms}
+.mg .ridge path:nth-child(6) {animation-delay:275ms}
+.mg .wave {position:absolute;inset:-7px;z-index:-1;border-radius:50%;border:1px solid color-mix(in srgb,currentColor 38%,transparent);
+  animation:mg-wave 2.8s ease-out infinite both}
+.mg .wave.echo {animation-delay:1.4s}
+.mg .idlePrint .wave {animation-iteration-count:2}
+.mg .laser {position:absolute;height:2px;inset:3% -6% auto;border-radius:5px;box-shadow:0 0 11px currentColor;background:currentColor;
+  animation:mg-sweep 1.7s ease-in-out infinite alternate}
+.mg .idlePrint .laser {animation-iteration-count:2}
+.mg .brandPrint :is(.wave,.laser) {display:none}
+.mg .scanStudio {gap:16px;padding:22px 22px 15px;overflow:hidden;background:linear-gradient(130deg,
+  color-mix(in srgb,var(--cx-page-accent) 9%,var(--cx-page-surface)),var(--cx-page-surface))}
+.mg .scanStudio>.row {padding:12px 9px;gap:28px;flex-wrap:nowrap}
+.mg .scanStudio .printArt {width:60px;height:60px}
+.mg .scanTitle h3 {font-size:17px;margin-bottom:4px}
+.mg .liveTime {display:inline-block;min-width:39px;color:var(--cx-page-accent);font-weight:600;font-variant-numeric:tabular-nums}
+.mg .steps {gap:9px}
+.mg .steps>div {display:flex;align-items:center;gap:10px;min-width:0;color:var(--cx-page-text-muted);padding-top:10px;
+  border-top:2px solid var(--cx-page-border);font-size:13px}
+.mg .steps :is(.done,.current) {color:var(--cx-page-accent);border-color:currentColor}
+.mg .steps>div>span {display:grid;place-items:center;width:26px;height:26px;border-radius:50%;flex:none;
+  font-size:12px;background:color-mix(in srgb,currentColor 9%,transparent)}
+.mg .steps .current>span {animation:mg-pulse 1.3s ease-in-out infinite alternate}
+.mg .steps b {font-variant-numeric:tabular-nums}
+@keyframes mg-write {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes mg-wave {0%{transform:scale(.7);opacity:0}35%{opacity:.8}100%{opacity:0;transform:scale(1.48)}}
+@keyframes mg-sweep {0%,100%{opacity:0}14%,86%{opacity:1}100%{top:94%}}
+@keyframes mg-pulse {to{box-shadow:0 0 0 5px color-mix(in srgb,currentColor 12%,transparent)}}
+
+/* Candidate rankings and distribution */
+/* Fingerprint ranking */
+.mg .ranking {display:grid;gap:9px;grid-template-columns:minmax(0,1fr)}
+.mg .win {display:flex;align-items:center;gap:14px}
+.mg .winner {flex:1;min-width:0}
+.mg .winner b {font-size:18px;font-weight:650;overflow-wrap:anywhere}
+.mg .heroPct {font-size:clamp(21px,4cqw,32px);letter-spacing:-.7px;color:var(--cx-page-accent);font-variant-numeric:tabular-nums}
+.mg .target,.mg .decision,.mg .weak {font-size:13px;gap:5px;overflow-wrap:anywhere}
+.mg .target b,.mg .decision {font-variant-numeric:tabular-nums}
+.mg .target {padding-top:6px}
+.mg .decision {padding:9px 11px;border-radius:calc(var(--cx-page-radius)*.7);background:color-mix(in srgb,currentColor 5%,transparent)}
+.mg .low,.mg .weak {color:var(--cx-page-danger)}
+.mg .weak {display:flex;align-items:center;gap:8px;font-size:12px}
+.mg .pixel {display:grid;flex:none;place-items:center;width:24px;height:24px;padding:2px;
+  background:color-mix(in srgb,currentColor 10%,transparent);border-radius:6px;color:var(--cx-page-accent)}
+.mg .pixel.tone1 {color:color-mix(in srgb,var(--cx-page-accent) 55%,var(--cx-page-text))}
+.mg .pixel.tone2 {color:color-mix(in srgb,var(--cx-page-accent) 45%,var(--cx-page-danger))}
+.mg .pixel.tone3 {color:color-mix(in srgb,var(--cx-page-accent) 78%,var(--cx-page-text-muted))}
+.mg .pixel svg {fill:currentColor;stroke:none;shape-rendering:crispEdges;width:100%;height:100%}
+.mg .win .pixel {width:52px;height:52px;border-radius:12px;padding:6px}
+.mg .win .pixel svg {animation:mg-pixels .74s steps(9) both}
+@keyframes mg-pixels {from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+
+.mg .heroNumber {text-align:right;line-height:1.25}
+.mg .target {padding-top:2px}
+.mg .rankRows {min-width:0}
+.mg .rank {display:grid;align-items:center;grid-template-columns:18px auto minmax(0,1fr) minmax(85px,1.2fr) 62px;
+  gap:9px;padding:6px 0;font-variant-numeric:tabular-nums}
+.mg progress {appearance:none;min-width:0;width:100%;height:7px;border:none;border-radius:9px;overflow:hidden;
+  background:color-mix(in srgb,var(--cx-page-text) 7%,transparent)}
+.mg progress::-webkit-progress-bar {background:transparent}
+.mg progress::-webkit-progress-value {background:color-mix(in srgb,var(--cx-page-accent) 56%,transparent);border-radius:9px}
+.mg progress::-moz-progress-bar {background:var(--cx-page-accent)}
+.mg .rank strong {text-align:right;font-size:13px;font-weight:550;grid-column:-2}
+.mg .first strong,.mg .first code {color:var(--cx-page-accent);font-weight:650}
+.mg .rankHeader {padding-top:6px}
+.mg .rank code {overflow:visible;overflow-wrap:anywhere;white-space:normal}
+.mg .rank strong {white-space:nowrap}
+.mg .rank.reference code {color:var(--cx-page-accent);font-weight:650}
+.mg .rank progress {height:6px}
+.mg .rank.first progress::-webkit-progress-value {background:var(--cx-page-accent)}
+.mg button.expandRanks {width:100%;color:var(--cx-page-accent);background:color-mix(in srgb,currentColor 4%,transparent)}
+.mg .sampleList {display:grid;gap:9px;grid-template-columns:minmax(0,1fr)}
+.mg .samplePicker {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mg button.sampleBtn {justify-content:space-between;flex-direction:row-reverse;white-space:nowrap;font-size:13px;gap:4px}
+.mg .sampleBtn svg {transform:rotate(90deg);transition:transform .2s ease;width:14px}
+.mg .sampleBtn[aria-expanded=true] {color:var(--cx-page-accent);border-color:currentColor}
+.mg .sampleBtn[aria-expanded=true] svg {transform:rotate(-90deg)}
+.mg .sampleReview {display:grid;gap:9px;padding:12px;grid-template-columns:minmax(0,1fr);
+  font-size:13px;border-radius:var(--cx-page-radius);background:color-mix(in srgb,var(--cx-page-text) 4%,transparent);
+  animation:mg-reveal .23s ease-out}
+.mg .sampleReview .challenge {font-size:12px;line-height:1.65;color:var(--cx-page-text-muted)}
+.mg .sampleReview .numbers {display:block;max-height:150px;overflow:auto;background:var(--cx-page-surface);padding:10px;
+  border-radius:calc(var(--cx-page-radius)*.7);font-variant-numeric:tabular-nums}
+@keyframes mg-reveal {from{opacity:0;transform:translateY(-4px)}}
+.mg .popup .rank {grid-template-columns:17px auto minmax(0,1fr) minmax(60px,1fr) 60px;gap:7px}
+
+.mg .spectrumBox {margin-top:12px}
+.mg .spectrumBox .line {gap:3px}
+.mg svg.spectrum {width:100%;height:52px;stroke:none;fill:var(--cx-page-accent)}
+.mg .spectrum rect {transform-origin:bottom;animation:mg-grow .48s ease-out}
+.mg .spectrum rect:nth-child(2n) {opacity:.72}
+@keyframes mg-grow {from{transform:scaleY(.08)}}
+
+/* Report list, comparison and per-task history */
+.mg .historyQuery {display:grid;grid-template-columns:minmax(185px,1fr) minmax(0,2fr);gap:14px;padding-block:5px}
+.mg .reportFilters {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:9px}
+.mg .reportList {gap:6px}
+.mg .dayHeader {font-size:12px;line-height:2;color:var(--cx-page-text-muted);margin-top:10px}
+.mg .dayHeader:first-child {margin-top:0}
+.mg .recordLine {display:flex;align-items:center;gap:8px;padding:2px 9px;border:1px solid var(--cx-page-border);
+  border-radius:calc(var(--cx-page-radius)*.85);min-width:0}
+.mg .recordLine:focus-within,.mg .recordLine:hover,.mg .recordLine.picked {border-color:color-mix(in srgb,var(--cx-page-accent) 65%,var(--cx-page-border));
+  background:color-mix(in srgb,var(--cx-page-accent) 4%,transparent)}
+.mg .recordLine>input {margin-left:6px}
+.mg button.recordOpen {display:grid;align-items:center;flex:1;grid-template-columns:126px minmax(0,1fr) 85px 98px;text-align:left;
+  padding:11px 8px;min-width:0;white-space:normal;gap:12px;background:transparent;border:none}
+.mg button.recordOpen:hover:not(:disabled) {background:transparent}
+.mg .recordOpen .badge {grid-column:4;justify-self:end}
+.mg .reportWhen time {font-weight:550;font-size:13px}
+.mg .reportInfo b {display:block;font-size:14px}
+.mg .reportWhen p,.mg .reportInfo p {margin-top:4px}
+.mg .reportScore {text-align:right;font-variant-numeric:tabular-nums}
+.mg .reportScore strong {font-size:16px;line-height:1.5;letter-spacing:-.25px}
+.mg .recordLine .batchCompare {padding-inline:7px;font-size:12px}
+.mg .compareEntry {gap:6px;border:1px solid var(--cx-page-border);padding:15px;border-radius:var(--cx-page-radius)}
+.mg .compareEntry button {justify-self:end;color:var(--cx-page-accent);font-size:12px}
+.mg .compareBar {display:grid;grid-template-columns:auto minmax(0,1fr) 65px;gap:9px;align-items:center;font-size:13px;margin-top:7px}
+.mg .compareBar strong {text-align:right;font-variant-numeric:tabular-nums}
+.mg .changeNote {background:color-mix(in srgb,var(--cx-page-accent) 7%,transparent);border-radius:var(--cx-page-radius);padding:11px}
+.mg .trend {padding:12px 0 3px;border-top:1px solid var(--cx-page-border)}
+.mg .traceBox {position:relative;width:100%;height:111px}
+.mg .trace,.mg .traceTargets {position:absolute;inset:0;width:100%;height:100%}
+.mg .trace * {vector-effect:non-scaling-stroke}
+.mg .trace .series {stroke:var(--cx-page-accent);stroke-width:2;stroke-dasharray:1;animation:mg-write .8s ease-out both}
+.mg .trace .axis {stroke:var(--cx-page-border);stroke-width:1}
+.mg .trace .cutoff {stroke:var(--cx-page-danger);opacity:.7;stroke-width:1;stroke-dasharray:4 5}
+.mg .trace .rim {stroke:var(--cx-page-surface);stroke-width:10}
+.mg .trace .pin {stroke:var(--cx-page-accent);stroke-width:7}
+.mg .trace .dot.under .pin {stroke:var(--cx-page-danger)}
+.mg .trace .dot.missing .pin {stroke:var(--cx-page-surface);stroke-width:5}
+.mg .trace .dot.missing .rim {stroke:var(--cx-page-text-muted);stroke-width:8}
+.mg .trace .dot.inspecting .rim {stroke:var(--cx-page-text);stroke-width:11}
+.mg .traceFrame {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:stretch;gap:9px}
+.mg .axisNames {display:flex;flex-direction:column;justify-content:space-between;align-items:end}
+.mg .axisNames small {font-size:11px;font-variant-numeric:tabular-nums}
+.mg .traceTargets {display:flex}
+.mg button.traceTarget {flex:1;min-width:0;padding:0;border:none;background:transparent;border-radius:6px}
+.mg button.traceTarget:hover:not(:disabled) {background:color-mix(in srgb,var(--cx-page-accent) 5%,transparent)}
+.mg .trendReadout {display:flex;align-items:baseline;flex-wrap:wrap;font-size:12px;gap:2px 10px;margin:6px 0;
+  font-variant-numeric:tabular-nums}
+.mg .trendReadout .note {flex:1;min-width:min(160px,100%)}
+
+@container (max-width:794px) {
+  .mg :is(.layout,.samples,.historyQuery) {grid-template-columns:minmax(0,1fr);gap:12px}
+  .mg .quickLayout {grid-template-columns:minmax(0,1fr) 257px;gap:12px}
+  .mg .tasks {display:none}
+  .mg .task-switch {display:block}
+  .mg button.tile {padding:12px}
+  .mg .card {padding:16px}
+  .mg .quickQueue {padding:12px}
+  .mg .quickControls button {font-size:12px;padding-inline:4px}
+  .mg .modelChoice {grid-template-columns:auto minmax(0,1fr);gap:4px 11px;padding:12px}
+  .mg .modelChoice>input {grid-row:1/3}
+  .mg .choiceInfo {grid-column:2;text-align:left;font-size:12px}
+  .mg .recordOpen {column-gap:6px}
+  .mg button.recordOpen {grid-template-columns:105px minmax(0,1fr) 80px 92px;gap:7px}
+  .mg .searchBar {gap:6px}
+}
+@container (max-width:720px) {
+  .mg .quickLayout {grid-template-columns:minmax(0,1fr);gap:12px}
+  .mg .quickSide,.mg .quickQueue {display:contents}
+  .mg .emptyQueue,.mg .quickSide:not(.hasSelection) .quickControls {display:none}
+  .mg .quickControls {order:4;gap:5px;position:sticky;z-index:1;bottom:0;padding:10px 13px;
+    border:1px solid color-mix(in srgb,var(--cx-page-accent) 23%,var(--cx-page-border));
+    background:var(--cx-page-surface);box-shadow:0 -5px 24px color-mix(in srgb,var(--cx-page-text) 6%,transparent);
+    border-radius:var(--cx-page-radius)}
+  .mg .selectedModels {grid-template-columns:repeat(2,minmax(0,1fr));max-height:32dvh}
+  .mg .chosenCount {font-size:13px}
+  .mg .quickControls .line {min-height:30px}
+  .mg .quickControls p {margin-top:-6px}
+  .mg .quickControls>.row button {font-size:14px}
+  .mg .quickControls>.row {margin-top:1px}
+  .mg .quickControls .plain {padding:2px 9px}
+  .mg .quick>.line:first-child {flex-wrap:nowrap}
+  .mg .quick {gap:9px}
+  .mg .externalBox {padding:9px 12px}
+  .mg .modelChoice {padding:12px 13px}
+  .mg .ident {grid-template-columns:minmax(0,1fr) 15px minmax(0,1fr);gap:10px;padding:12px}
+  .mg .ident button {grid-column:1/-1}
+  .mg button.tile {flex-direction:column;align-items:start;gap:6px}
+  .mg .metrics {gap:8px}
+  .mg .recordLine {display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:5px 10px}
+  .mg .recordLine:has(input) {grid-template-columns:auto minmax(0,1fr);gap:3px}
+  .mg button.recordOpen {grid-template-columns:minmax(0,1fr) auto;gap:7px;min-height:65px;padding:8px 4px}
+  .mg .reportWhen {grid-area:1/1;display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px}
+  .mg .reportWhen p {margin-top:0}
+  .mg .recordOpen .badge {grid-area:1/2}
+  .mg .reportScore {grid-area:2/2;align-self:start}
+  .mg .reportScore p {font-size:11px}
+  .mg .reportInfo {grid-area:2/1}
+  .mg .reportInfo:only-of-type,.mg .reportInfo:not(:has(+.reportScore)) {grid-column:1/-1}
+  .mg .recordLine .batchCompare {justify-self:end}
+  .mg .reportFilters {grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row;gap:7px}
+  .mg .reportFilters select:first-child:nth-last-child(3) {grid-column:1/-1}
+  .mg .historyQuery {gap:8px;padding:0}
+}
+@container (max-width:645px) {
+  .mg :is(button,.toggle,button.rail,button.preset,.scope summary,.override summary) {min-height:44px}
+  .mg .override summary,.mg .scope summary {padding-block:12px}
+  .mg button {padding:8px 9px}
+  .mg button.mini {min-width:44px}
+  .mg :is(input:not([type=checkbox]),select,textarea) {font-size:16px;min-height:44px}
+  .mg input[type=checkbox] {width:19px;height:19px}
+  .mg .header {gap:8px;flex-wrap:nowrap}
+  .mg .header>.row:first-child {gap:9px;min-width:0}
+  .mg .header>.row:last-child {gap:1px;flex-wrap:nowrap;flex:none}
+  .mg .header .note {font-size:11px}
+  .mg .header button.demoLink {padding-inline:8px;gap:4px;font-size:12px}
+  .mg .brand {width:39px;height:39px;border-radius:11px}
+  .mg .brandPrint {width:27px;height:27px}
+  .mg h1 {font-size:18px;line-height:1.45}
+  .mg h2 {font-size:16px}
+  .mg .card {padding:13px}
+  .mg .row {gap:5px}
+  .mg .nav {margin-block:11px 14px;gap:10px;justify-content:space-between}
+  .mg button.tab {font-size:13px;gap:4px}
+  .mg .tab svg {width:14px}
+  .mg .metrics {gap:7px;margin-bottom:12px}
+  .mg button.tile {padding:10px 11px;font-size:12px}
+  .mg .tile strong {font-size:21px}
+  .mg .ident code {font-size:13px}
+  .mg .detail {gap:12px}
+  .mg .detail>.line:first-child {gap:2px}
+  .mg .detail>.line:first-child>.row {margin-left:auto}
+  .mg .detail>.line:nth-last-child(2)>.row {width:100%;justify-content:space-between}
+  .mg .detail>.line:nth-last-child(2)>button {width:100%}
+  .mg .rules {grid-template-columns:1fr;gap:7px}
+  .mg .rules>div {display:flex;gap:4px 8px;align-items:center;flex-wrap:wrap}
+  .mg .rules>div+div {border-left:none;padding-left:0}
+  .mg .rules b {font-size:13px}
+  .mg .guardBar,.mg .hookControls,.mg .floorControls,.mg .simulator,.mg .simSample {padding:10px}
+  .mg .hookControls .row {gap:0}
+  .mg .hookControls .row button {padding-inline:7px}
+  .mg .policy {gap:7px}
+  .mg .presets {gap:4px}
+  .mg .popup[open] {width:min(95vw,600px);padding:14px}
+  .mg .popup>.row {padding-top:10px;flex-wrap:wrap}
+  .mg .popup>.row button {flex:1;padding-inline:4px}
+  .mg .dialogBody {margin-block:10px;padding:3px}
+  .mg .grid {grid-template-columns:minmax(0,1fr)}
+  .mg .checks {gap:0 14px}
+  .mg .toast {bottom:max(16px,env(safe-area-inset-bottom))}
+  .mg .quickControls {padding:7px 10px 10px}
+  .mg .quickControls .plain {min-height:44px}
+  .mg .quickControls .line {margin-top:-4px}
+  .mg .choiceTitle b {font-size:14px}
+  .mg .win {gap:9px}
+  .mg .winner b {font-size:15px}
+  .mg .win .pixel {width:39px;height:39px;border-radius:9px;padding:4px}
+  .mg .rank,.mg .popup .rank {grid-template-columns:16px 24px minmax(0,1fr) auto;gap:4px 7px;padding:7px 0}
+  .mg .rank progress {grid-area:2/3/3/5;height:5px}
+  .mg .rank>.pixel,.mg .rank>small {grid-row:1/3}
+  .mg .rank code {font-size:12px}
+  .mg .decision,.mg .target {font-size:12px}
+  .mg .scanStudio {padding:13px;gap:12px}
+  .mg .scanStudio>.row {gap:17px}
+  .mg .scanTitle h3 {font-size:15px}
+  .mg .scanStudio .printArt {width:47px;height:47px}
+  .mg .steps {gap:6px}
+  .mg .steps>div {display:grid;justify-items:start;align-content:start;font-size:12px}
+  .mg .steps .note {font-size:11px}
+  .mg .steps>div>span {width:23px;height:23px}
+  .mg .reportStats {gap:8px}
+  .mg .reportStats>div+div {padding-left:8px}
+  .mg .reportStats strong {font-size:16px}
+  .mg .historyView>.line:first-child .switchRail {width:100%}
+  .mg .historyTools {width:100%;justify-content:space-between}
+  .mg .historyTools:empty {display:none}
+  .mg .failure {gap:10px}
+  .mg .failure button {flex:1}
+  .mg footer {padding-bottom:max(12px,env(safe-area-inset-bottom))}
+}
+@container (max-width:385px) {
+  .mg .groupFilters {gap:7px}
+  .mg select {padding-inline:6px}
+  .mg .tab svg,.mg .searchBar>svg,.mg .quickControls button svg,.mg .demoLink svg {display:none}
+  .mg .nav {gap:4px}
+  .mg .quick .line {gap:5px}
+  .mg .quick h2 {font-size:15px}
+  .mg .header>.row:first-child .brand {display:none}
+  .mg button.tile {padding:9px 7px}
+  .mg .popup[open] {padding:11px}
+  .mg button.rail {padding-inline:6px}
+  .mg .trend>.line .switchRail {min-width:100%}
+  .mg .modelActions {font-size:12px}
+  .mg .header button.demoLink {padding-inline:6px}
+  .mg .scopeChoice {flex-wrap:wrap}
+  .mg .scopeChoice>span {min-width:min(110px,75%)}
+  .mg .hookControls>.line>.row {width:100%;justify-content:space-between}
+  .mg .simMode {gap:6px;font-size:12px}
+  .mg .simMode b {padding-inline:8px}
+  .mg .quickControls>.row button {font-size:13px}
+}
+@container (max-width:285px) {
+  .mg button.tab {padding-inline:0;font-size:12px}
+  .mg .navCount {display:none}
+  .mg .header {gap:3px}
+  .mg .header .note {font-size:10px}
+  .mg .card {padding:11px}
+  .mg .metrics {gap:5px}
+  .mg button.tile {padding:8px 4px;font-size:11px;align-items:center}
+  .mg .detail .line .row button {padding-inline:5px}
+  .mg .detail .line .row button:not(.mini) svg {display:none}
+  .mg .win .pixel {display:none}
+  .mg .groupFilters,.mg .selectedModels {grid-template-columns:minmax(0,1fr);grid-auto-flow:row}
+  .mg .quick .modelActions {gap:0}
+  .mg .modelActions button {padding-inline:3px}
+  .mg .modelActions button svg {display:none}
+  .mg .reportStats .note {font-size:11px}
+  .mg .detail .guardBar>button {width:100%}
+  .mg .reportWhen {display:grid}
+}
+/* The phone workspace owns the outer scroll area. */
+@media (max-width:800px) {
+  .mg .nav {padding-inline-end:13px}
+}
+@media (max-height:510px) {
+  .mg .quickControls {position:static}
+  .mg .popup[open] {max-height:98dvh;padding-block:6px}
+  .mg .dialogBody {margin-block:4px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .mg *,.mg *::before,.mg *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .mg .laser,.mg .wave {display:none}
+}
+.mg button[aria-busy=true] {cursor:progress;opacity:.72}
+.mg .popup {container-type:inline-size}
+.mg .win {display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;
+  padding:17px 18px;border-radius:var(--cx-page-radius);border:1px solid var(--cx-page-border);
+  background:linear-gradient(115deg,color-mix(in srgb,var(--cx-page-accent) 5%,var(--cx-page-surface)),var(--cx-page-surface) 60%)}
+.mg .win .heroNumber {grid-column:-2}
+.mg .swatch {width:54px;height:54px;display:block;image-rendering:pixelated;border-radius:5px;flex:none}
+.mg .compareEntry .swatch {width:42px;height:42px}
+.mg .pixel.mark {color:var(--cx-page-text);background:transparent;padding:3px}
+.mg .pixel.mark svg {shape-rendering:geometricPrecision}
+.mg .win .pixel.mark {padding:3px}
+.mg .win .pixel.mark svg {animation:none}
+.mg .win .mark .coarse {shape-rendering:crispEdges;animation:mg-dotfade 1.28s linear both}
+.mg .coarse path {animation:mg-appear .72s steps(5) both}
+.mg .coarse path:nth-child(2) {animation-delay:40ms}
+.mg .coarse path:nth-child(3) {animation-delay:120ms}
+.mg .coarse path:nth-child(4) {animation-delay:190ms}
+.mg .coarse+.sharp {animation:mg-focus 1.30s ease both}
+@keyframes mg-appear {from{opacity:.1;transform:translateY(6px)}to{transform:none;opacity:1}}
+@keyframes mg-dotfade {0%,64%{opacity:1}100%{opacity:0}}
+@keyframes mg-focus {0%,60%{opacity:0}100%{opacity:1}}
+.mg .brandPrint .ridge path {animation:none}
+.mg .printArt {overflow:clip;overflow-clip-margin:28px}
+.mg .rankRows {border:1px solid var(--cx-page-border);border-radius:var(--cx-page-radius);padding:0 12px}
+.mg .rank,.mg .popup .rank {padding-block:9px}
+.mg .rank+.rank {border-top:1px solid color-mix(in srgb,var(--cx-page-border) 80%,transparent)}
+.mg .rank .mark {color:var(--cx-page-text-muted)}
+.mg .rank.first .mark,.mg .rank.reference .mark {color:var(--cx-page-accent)}
+.mg .rank code {font-family:inherit;font-size:13px;font-weight:530}
+.mg .rank.first code {font-weight:650}
+.mg .policy select {font-weight:500}
+.mg .policy button.connectHelp {justify-content:flex-start;color:var(--cx-page-accent);font-size:12px;
+  background:color-mix(in srgb,var(--cx-page-accent) 6%,var(--cx-page-surface));white-space:normal}
+.mg .choiceTitle .row .mark,.mg .choiceTitle .row .pixel {width:21px;height:21px;flex:none;padding:2px}
+.mg .policyTarget .badge {align-self:start}
+.mg .policySwitch {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.mg .policySwitch button.rail {padding-inline:4px}
+.mg .policy h3 {color:var(--cx-page-text)}
+.mg .calibration[open] {background:color-mix(in srgb,var(--cx-page-text) 4%,transparent);padding:5px 11px 12px;
+  border-radius:var(--cx-page-radius)}
+.mg .calibration p {margin-top:6px}
+.mg .tile[aria-pressed=true] span {font-weight:620}
+.mg .guardBar>.row {margin-left:auto}
+.mg .guardBar .shieldNote {display:flex;align-items:center;gap:7px}
+.mg .guardBar .shieldNote svg {color:var(--cx-page-accent)}
+.mg .taskGroup {padding:5px 3px 1px;display:flex;align-items:center;gap:9px}
+.mg .taskGroup::after {content:"";height:1px;background:var(--cx-page-border);flex:1}
+.mg .guardBar .guardIntro {min-width:0;flex:1}
+
+/* Native Codex consent stays beside the switch on both page sizes. */
+.mg .guardBar .setupLink {margin-top:8px;padding-top:6px;border-top:1px solid var(--cx-page-border);gap:5px}
+.mg .setupLink .note {flex:1;min-width:min(145px,100%)}
+.mg button.startGuard {color:var(--cx-page-accent);padding-inline:5px}
+.mg .hookControls {min-width:0;gap:7px;border:1px solid var(--cx-page-border);
+  background:color-mix(in srgb,var(--cx-page-text) 2%,var(--cx-page-surface))}
+.mg .hookControls:is([data-mode=review],[data-mode=ready]),.mg .policy:has(.toggle input:checked)>.hookControls {
+  border-color:color-mix(in srgb,var(--cx-page-accent) 30%,var(--cx-page-border));
+  background:color-mix(in srgb,var(--cx-page-accent) 4%,var(--cx-page-surface))}
+.mg .hookControls h3 {font-size:13px}
+.mg .hookControls h3 svg,.mg .hookControls summary,.mg .hookControls .current,
+.mg .hookControls .done {color:var(--cx-page-accent)}
+.mg .hookControls .hookPreview {padding-top:0;border-top:0;gap:8px}
+.mg .hookControls :is(.reviewBox,.scriptReview,.manualReview,.whyHook) {min-width:0}
+.mg .reviewBox {display:grid;grid-template-columns:minmax(0,1fr);gap:5px;padding:10px;
+  background:var(--cx-page-surface);border:1px solid var(--cx-page-border);border-radius:var(--cx-page-radius)}
+.mg .hookControls .reviewCommand,.mg .scriptReview pre {display:block;user-select:text;word-break:break-word;
+  overflow-wrap:anywhere;white-space:pre-wrap;font:11.5px/1.56 ui-monospace,Consolas,monospace}
+.mg .scriptReview pre {overflow:auto;max-height:24dvh;margin:5px 0 0;padding:8px;background:var(--cx-page-bg)}
+.mg .hookControls summary {font-size:12px;cursor:pointer;padding:4px 0;min-height:27px;line-height:19px}
+.mg .whyHook>p,.mg .manualReview>p,.mg .scriptReview>p {margin-block:4px}
+.mg .hookControls .hookActions {justify-content:space-between;gap:5px}
+.mg .hookActions:empty {display:none}
+.mg .hookControls .hookActions .plain {padding-inline:0}
+.mg .hookControls .hookActions button:first-child {color:var(--cx-page-accent)}
+.mg .hookControls .hookError {font-size:12px}
+.mg .hookControls .primary,.mg .hookSummary button.connectHelp {width:100%;justify-content:center;font-size:13px}
+.mg .setupSteps {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-block:1px}
+.mg .setupSteps>span {display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;font-size:12px;
+  color:var(--cx-page-text-muted);padding-block:5px;border-bottom:2px solid var(--cx-page-border)}
+.mg .setupSteps .current,.mg .setupSteps .done {border-color:currentColor;font-weight:600}
+.mg .setupSteps b {font-size:11px;line-height:17px;background:color-mix(in srgb,currentColor 10%,transparent);
+  width:17px;text-align:center;border-radius:50%}
+.mg .setupSteps .current b {color:var(--cx-page-bg);background:var(--cx-page-accent)}
+@container (max-width:520px) {
+  .mg .hookControls summary {padding-block:8px;min-height:36px}
+  .mg .hookControls .hookActions button {min-height:38px}
+  .mg .policy>.line .toggle {min-height:44px;padding-inline:3px}
+  .mg .policy>.line .toggle input {width:19px;height:19px}
+}
+@container (max-width:365px) {
+  .mg .setupLink>.note {flex-basis:100%}
+  .mg .setupLink button {width:100%}
+  .mg .policy>.line .toggle {font-size:12px;gap:5px}
+}
+.mg .taskGroup small {font-weight:600}
+.mg .taskGroup:first-child {padding-top:0}
+.mg .taskFilter {margin-left:auto}
+@container (min-width:795px) and (max-width:1040px) {
+  .mg .layout {grid-template-columns:minmax(212px,26%) minmax(0,1fr);gap:14px}
+  .mg button.task {padding:13px}
+  .mg button.task b {font-size:13px}
+  .mg .task .line {gap:4px}
+  .mg button.task .line:first-child b {flex:auto}
+  .mg .task .badge {font-size:11px}
+  .mg .card {padding:16px}
+  .mg .ident {padding:11px 14px;gap:10px}
+  .mg .ident code {font-size:13px}
+  .mg .quickLayout {grid-template-columns:minmax(0,1fr) minmax(260px,31%);gap:14px}
+  .mg button.tile {padding:12px 15px}
+  .mg .quickControls button {font-size:12px}
+}
+@container (max-width:540px) {
+  .mg .win {gap:9px;padding:13px}
+  .mg .win .swatch {width:43px;height:43px}
+  .mg .winner b {font-size:16px}
+  .mg .win .heroPct {font-size:24px}
+  .mg .sampleBtn {padding-inline:9px}
+}
+@container (max-width:420px) {
+  .mg .win {grid-template-columns:minmax(0,1fr) auto;gap:8px 11px;padding:13px}
+  .mg .win .pixel {grid-area:1/1;display:grid;justify-self:start;width:33px;height:33px}
+  .mg .win .swatch {grid-area:1/2;justify-self:end;width:36px;height:36px}
+  .mg .win .winner {grid-area:2/1}
+  .mg .win .heroNumber {grid-area:2/2}
+  .mg .win .winner b {font-size:16px}
+  .mg .win .heroPct {font-size:23px}
+  .mg .rankRows {padding-inline:9px}
+  .mg .samplePicker {gap:6px}
+  .mg .quick>.line:first-child h2 {font-size:15px}
+  .mg .quickControls .row {gap:6px}
+  .mg .simulator {padding:10px;gap:4px}
+}
+@container (max-width:310px) {
+  .mg .samplePicker {gap:4px}
+  .mg button.sampleBtn {font-size:12px;padding-inline:6px}
+  .mg .win .heroPct {font-size:20px}
+  .mg .win .winner b {font-size:14px}
+  .mg .win {padding:10px}
+  .mg .rankRows {padding-inline:7px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .mg .coarse {display:none}
+}
+
+/* The card remains readable inside the Host's narrow mobile panel. */
+.mg .workCard {display:grid;grid-template-columns:minmax(0,1fr);gap:9px;min-width:0;padding:10px 14px;
+  border:1px solid var(--cx-page-border);border-radius:var(--cx-page-radius)}
+.mg .workCard.enabled {background:linear-gradient(112deg,color-mix(in srgb,var(--cx-page-accent) 6%,var(--cx-page-surface)),var(--cx-page-surface))}
+.mg .workTitle,.mg .workBadge,.mg .workGuideRow>span {display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.mg .workTitle svg,.mg .workCard button.plain {color:var(--cx-page-accent)}
+.mg .workBadge,.mg .workGuideRow>span {padding:3px 9px;background:color-mix(in srgb,var(--cx-page-accent) 12%,var(--cx-page-surface));
+  border-radius:24px;color:var(--cx-page-accent);font-size:12px;font-weight:600}
+.mg .checking .workBadge {color:var(--cx-page-text);outline:1px solid var(--cx-page-accent)}
+.mg .workStats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-block:10px;border-block:1px solid var(--cx-page-border)}
+.mg .workStat {display:grid;align-content:start;text-align:center;gap:2px;padding-inline:4px}
+.mg .workStat+.workStat {border-inline-start:1px solid var(--cx-page-border)}
+.mg .workStat b {font-size:17px;font-variant-numeric:tabular-nums;line-height:1.25}
+.mg .workGuide {display:grid;gap:13px;padding:15px;border:1px solid var(--cx-page-border);border-radius:var(--cx-page-radius)}
+.mg .workGuideRow {display:grid;grid-template-columns:24px minmax(0,1fr);align-items:start;gap:10px}
+.mg .workGuideRow>span {justify-content:center;height:24px;width:24px;padding:0}
+.mg .workGuideRow b {font-size:13px}
+@container (max-width:540px) {
+  .mg .workCard {padding:11px;gap:7px}
+  .mg .workCard .line {gap:4px}
+  .mg .workCard .row {gap:7px}
+  .mg .workStat b {font-size:15px}
+  .mg .workGuide {padding:12px}
+}
+
+/* Schedule template, current target and archived sources share the Host theme. */
+.mg :is(.taskPrefs,.quickPrefs) {gap:8px 14px;min-width:0}
+.mg .taskPrefs {margin-bottom:15px}
+.mg .taskPrefs>div,.mg .archiveFoot>.note,.mg .archiveDetails .line>div {flex:1 1 220px}
+.mg .taskPrefs b {font-size:13px;font-weight:620}
+.mg .quickPrefs {justify-content:flex-start;border-block:1px solid var(--cx-page-border);padding:4px 0}
+.mg .quickPrefs .note {flex:1 1 190px}
+.mg .quickPrefs .plain {padding-inline:3px;color:var(--cx-page-accent)}
+.mg .quickControls .toggle {font-size:13px}
+.mg :is(.targetPicker,.switchTarget,.archiveDetails) {
+  display:grid;grid-template-columns:minmax(0,1fr);gap:9px;min-width:0;padding:12px 14px;
+  background:color-mix(in srgb,var(--cx-page-accent) 4%,var(--cx-page-surface));
+  border:1px solid color-mix(in srgb,var(--cx-page-accent) 18%,var(--cx-page-border));
+  border-radius:var(--cx-page-radius)}
+.mg .targetPicker>.line {margin-top:-5px}
+.mg .targetPicker code,.mg .switchTarget code {font-weight:560;user-select:text}
+.mg :is(.targetPicker .note,.archiveRead,.archiveDetails):empty {display:none}
+.mg .timingGrid {grid-template-columns:repeat(3,minmax(0,1fr))}
+.mg .defaultShortcuts {justify-content:space-between}
+.mg .defaultsForm .summary {align-items:start;flex-wrap:nowrap}
+.mg .defaultsForm .summary>div {min-width:0}
+.mg .archiveRail {justify-self:start;max-width:100%}
+.mg .archiveRail button.rail {flex:0 1 auto}
+.mg .archiveDetails .plain {color:var(--cx-page-danger)}
+.mg .archiveFoot {border-top:1px solid var(--cx-page-border);padding-top:12px}
+.mg button.recordOpen .reportInfo {white-space:normal;overflow-wrap:anywhere}
+.mg .archiveRead .warning {flex-wrap:wrap}
+@container (max-width:555px){
+  .mg .taskPrefs {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}
+  .mg .taskPrefs>div {display:contents}
+  .mg .taskPrefs b {grid-area:1/1}
+  .mg .taskPrefs .note {grid-area:2/1/3/-1}
+  .mg .taskPrefs button {grid-area:1/2}
+  .mg .quickPrefs {gap:0;padding:2px 0 7px}
+  .mg .quickPrefs .note {flex-basis:100%}
+  .mg .timingGrid {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .mg .timingGrid .field:last-child:not([hidden]) {grid-column:1/-1}
+  .mg .targetPicker {padding:10px;gap:6px}
+  .mg .archiveRail {width:100%}
+  .mg .archiveRail button.rail {flex:1 1 auto;gap:4px;padding-inline:5px}
+}
+@container (max-width:355px){
+  .mg .taskPrefs button svg,.mg .archiveRail .navCount {display:none}
+  .mg .archiveRail button.rail {padding-inline:3px}
+  .mg .defaultShortcuts {gap:4px}
+}
+
+.mg .popup>.row button,.mg .quickControls>.row button {white-space:normal;overflow-wrap:anywhere}
+.mg .targetPicker .searchBar {min-width:0}
+.mg .popup>.row button {line-height:1.4}
+.mg .targetPicker .note {font-variant-numeric:tabular-nums}
+
+@container (min-width:285px) and (max-width:555px){
+  .mg .defaultsForm>.grid:not(.timingGrid) {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .mg .timingGrid .field:last-child:not([hidden]) {grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:8px}
+}
+@container (max-width:284px){
+  .mg .timingGrid {grid-template-columns:minmax(0,1fr)}
+}

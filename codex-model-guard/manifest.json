@@ -1,0 +1,42 @@
+{
+  "manifestVersion": 2,
+  "id": "codex-model-guard",
+  "version": "0.0.10",
+  "name": {
+    "en": "Model Fingerprint Guard",
+    "zh-CN": "模型指纹守卫"
+  },
+  "description": {
+    "en": "Schedule fingerprint checks for your enabled Agents, edit model targets, and compare current and archived results. Optional work protection for Codex.",
+    "zh-CN": "按已启用 Agent 定时检测模型指纹。可换模型、自定新任务参数、找回和对比历史，支持 Codex 会话工作保护。"
+  },
+  "details": {
+    "en": "## Model Fingerprint Guard\n\n- **Task defaults** set the schedule, budget, timeout and confidence rules for new checks. Retarget a task without resetting its rolling usage. Removing or retargeting a task preserves available history in a separate archive.\n- Choose an **enabled, ready Agent** with visible models. Search and refresh follow CodexHost ordering. No separate key required.\n- Explore four offline demos, animated rankings, sample palettes, replay detection, scheduled checks and history comparisons.\n- Choose expected-model or top-candidate confidence. Preview a policy against past rounds before applying it.\n- Review the exact Codex hook command on desktop or mobile. Installation, trust and enabling a rule require separate choices. Other Agents support alerts only.\n- **Work protection** samples sequentially by default. It can interrupt eligible running Codex turns for the exact model ID after repeated strong mismatches. After two fresh matches it can submit one continuation in each confirmed interrupted thread. Cancel pending continuations anytime.\n\nProbes may incur charges. Rankings cannot establish identity.",
+    "zh-CN": "## 模型指纹守卫\n\n- **新任务默认设置**可调整可信度、轮次、间隔、上限与超时。编辑任务可更换检测模型，删除或换模型时单独保留历史。支持从可验证的旧版备份中找回记录。\n- **只列出已启用、已就绪且有可选模型的 Agent**，下拉和搜索遵循宿主顺序。沿用宿主登录，无需重填密钥。\n- **本机演示**涵盖错配、接近、吻合与重放。查看 3 组样本、动态排名、指纹色块和历史走势。\n- 支持同题批量检测、定时复查和历史试算。可跨轮对比并用单条报告离线复算。\n- **手机和桌面均可开启 Codex 防护**。核对命令、确认授权后保存规则。自选可信度下限和轮次。其他 Agent 仅告警。\n- **工作保护**沿用原定时计划和轮次上限，无额外加测。默认逐组采样，支持自选并行。多轮明确错配时，仅中断使用该完整模型 ID 的普通 Codex 会话。连续两轮恢复后，向守卫中断的原会话提交一次继续指令。可取消待继续任务。\n\n检测可能消耗额度，排名不能证明真实身份。"
+  },
+  "categories": [
+    "tools",
+    "integrations",
+    "workflow"
+  ],
+  "icon": "assets/icon.png",
+  "screenshots": [
+    "screenshots/overview.png",
+    "screenshots/mobile.png",
+    "screenshots/rules.png",
+    "screenshots/compare.png"
+  ],
+  "page": {
+    "apiVersion": 1,
+    "entry": "page/index.mjs",
+    "style": "page/style.css",
+    "title": {
+      "en": "Model Fingerprint Guard",
+      "zh-CN": "模型指纹守卫"
+    }
+  },
+  "backend": {
+    "apiVersion": 1,
+    "entry": "backend/index.mjs"
+  }
+}

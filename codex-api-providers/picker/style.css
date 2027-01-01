@@ -1,0 +1,29 @@
+[data-cx-ext-codex-api-providers-picker-hidden],
+[data-cx-codex-api-providers-picker-hidden] {
+  display: none !important;
+}
+.cap-picker-empty {
+  padding: 10px 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+.cap-picker-count {
+  margin-inline-start: 6px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+[data-cx-ext-codex-api-providers-picker-refresh] {
+  order: 1;
+}
+/* The Host positions its sliding highlight before filtering. Its old offset
+   can leave a short menu scrolled entirely past the last visible model. */
+[role="menu"][id$="-models"]:has(> [data-cx-ext-codex-api-providers-picker-hidden]) > span[aria-hidden="true"]:first-child {
+  display: none !important;
+}
+[role="menu"][id$="-models"]:has(> [data-cx-ext-codex-api-providers-picker-hidden]) > [data-slide-item]:is(:hover, :has(> [data-highlighted])) {
+  background-color: color-mix(in srgb, currentColor 8%, transparent);
+  border-radius: 8px;
+}

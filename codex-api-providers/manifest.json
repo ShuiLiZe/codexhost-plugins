@@ -1,0 +1,52 @@
+{
+  "manifestVersion": 2,
+  "id": "codex-api-providers",
+  "version": "0.0.5",
+  "name": {
+    "en": "Agent Models & Relays",
+    "zh-CN": "Agent 模型与中转"
+  },
+  "description": {
+    "en": "Choose which models each Agent can use. Manage Codex and DeepSeek Harness routes, revoke relay access and restore previous selections.",
+    "zh-CN": "按 Agent 勾选可用模型，删除后受管线路会拒绝调用。Codex 和 DSH 支持同时接入多家中转。"
+  },
+  "details": {
+    "zh-CN": "## 模型与中转\n\n- 在「Agent」选择客户端，勾选要保留的型号，点「应用更改」核对并确认。删除只影响当前 Agent。\n- 在「供应商」保存一次中转，各 Agent 可独立挑选模型和协议。Codex 的兼容本机网关和 DSH 的 Web 配置支持多家中转。\n- 受管中转拒绝未授权型号。插件能直接修改 DSH 的自定义模型清单。其他客户端自行管理的原生型号标为只读。\n\n保持插件和原网关运行。旧会话沿用原连接。若客户端缓存了旧目录，请等任务结束后重载，再刷新 Agent。",
+    "en": "## Models and relays\n\n- Select an Agent, choose its models and confirm the preview. Removing a model leaves other Agents unchanged.\n- Configure a relay once and select models and protocols per Agent. A compatible local Codex gateway and the DSH Web profile support multiple relays.\n- Managed routes reject unselected models. DSH custom model lists can be edited directly. Native models outside the plugin’s control are read-only.\n\nKeep the plugin and gateway running. Existing sessions can retain their original connection. Reload after tasks finish if the client still has an old catalog."
+  },
+  "categories": [
+    "tools",
+    "integrations",
+    "workflow"
+  ],
+  "icon": "assets/icon.png",
+  "page": {
+    "apiVersion": 1,
+    "entry": "page/index.mjs",
+    "style": "page/style.css",
+    "title": {
+      "en": "Agent Models & Relays",
+      "zh-CN": "Agent 模型与中转"
+    }
+  },
+  "backend": {
+    "apiVersion": 1,
+    "entry": "backend/index.mjs"
+  },
+  "web": {
+    "apiVersion": 1,
+    "entry": "picker/web.mjs",
+    "style": "picker/style.css"
+  },
+  "desktop": {
+    "apiVersion": 1,
+    "script": "picker/desktop.js",
+    "style": "picker/style.css"
+  },
+  "screenshots": [
+    "screenshots/preview.png",
+    "screenshots/mobile.png",
+    "screenshots/providers.png",
+    "screenshots/recover.png"
+  ]
+}
