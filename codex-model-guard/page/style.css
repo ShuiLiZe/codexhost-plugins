@@ -1,16 +1,16 @@
 /* The host supplies the eight --cx-page-* tokens in both light and dark mode. */
 .mg,.mg *,.mg *::before,.mg *::after {box-sizing:border-box}
 .mg {display:block;position:relative;container-type:inline-size;isolation:isolate;overflow:visible;
-  width:100%;height:auto;min-height:100%;padding:clamp(14px,2.35vw,34px);font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif;
-  color:var(--cx-page-text);background:var(--cx-page-bg);text-align:left;overflow-wrap:anywhere}
+  width:100%;height:auto;min-height:100%;padding:clamp(14px,2.35vw,34px);
+  color:var(--cx-page-text);text-align:left;overflow-wrap:anywhere}
 .mg [hidden],.mg .linkslot:empty,.mg .linked:empty,.mg .quickHint:empty,.mg .quick>p:empty,.mg .pager:empty,
 .mg .selectedModels:empty,.mg .whatIf:empty,.mg .hookPreview:empty,.mg .recentTask:empty,.mg .offlineResult:empty {display:none!important}
 .mg :is(.header,.workspace,.nav,footer) {max-width:1170px;margin-inline:auto}
 .mg :is(h1,h2,h3,p,ol) {margin:0;color:inherit}
-.mg h1 {font-size:22px;letter-spacing:-.5px;font-weight:680}
+.mg h1 {font-size:23px;letter-spacing:-.55px;font-weight:680}
 .mg h2 {font-size:18px;font-weight:650}
 .mg h3 {font-size:14px;font-weight:630}
-.mg :is(.note,small,.endpoint) {font-size:12px;font-weight:400;line-height:1.65;color:var(--cx-page-text-muted)}
+.mg :is(.note,small,.endpoint) {font-size:12.5px;font-weight:400;line-height:1.65;color:var(--cx-page-text-muted)}
 .mg code,.mg time {font:12px/1.55 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;white-space:normal}
 .mg svg {display:block;flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
 .mg ol {padding-left:20px;font-size:13px;line-height:1.85}
@@ -23,104 +23,248 @@
   .compareBody,.compareEntry,.demoPanel,.demoBody,.offlineResult,.simulator,.simRows,.ranking,.scanStudio,.trend,.hookPreview,.hookControls,
   .policy,.floorControls,.simSample,.reportList,.scopeList) {display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:12px}
 .mg .card {padding:22px;min-width:0;background:var(--cx-page-surface);border:1px solid var(--cx-page-border);
-  border-radius:var(--cx-page-radius);box-shadow:0 2px 6px color-mix(in srgb,var(--cx-page-text) 2%,transparent)}
+  border-radius:var(--ui-radius);box-shadow:var(--ui-shadow)}
 .mg .empty {display:grid;justify-items:center;align-content:center;min-height:180px;padding:12px;gap:10px;text-align:center}
 .mg .empty>svg,.mg .failureIcon {display:grid;place-items:center;width:44px;height:44px;padding:9px;
-  background:color-mix(in srgb,var(--cx-page-accent) 8%,transparent);color:var(--cx-page-accent);border-radius:14px}
+  background:color-mix(in srgb,var(--ui-accent) 8%,transparent);color:var(--ui-accent);border-radius:14px}
 .mg footer {padding:17px 2px;color:var(--cx-page-text-muted)}
 .mg footer .note {flex:1;min-width:min(175px,90%)}
-.mg :is(button,input,textarea,select) {min-width:0;max-width:100%;margin:0;font:inherit;font-size:13px;color:inherit;letter-spacing:normal}
-.mg button {display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;line-height:18px;padding:8px 12px;
-  background:var(--cx-page-surface);border:1px solid var(--cx-page-border);border-radius:calc(var(--cx-page-radius)*.72);
-  cursor:pointer;touch-action:manipulation;font-weight:560;white-space:nowrap;box-shadow:none;transition:background .15s,color .15s,border-color .15s}
-.mg button.plain,.mg button.tab {border-color:transparent;background:transparent;color:var(--cx-page-text-muted);padding:7px 9px}
-.mg button.mini {padding:6px;min-width:36px;flex:none}
-.mg button:hover:not(:disabled) {background:color-mix(in srgb,var(--cx-page-accent) 6%,var(--cx-page-surface));
-  border-color:color-mix(in srgb,var(--cx-page-accent) 42%,var(--cx-page-border))}
-.mg button.primary,.mg button.danger {color:var(--cx-page-bg);background:var(--cx-page-accent);border-color:transparent}
-.mg button.danger {background:var(--cx-page-danger)}
-.mg button.primary:hover:not(:disabled) {background:var(--cx-page-accent);filter:brightness(.94)}
-.mg button.danger:hover:not(:disabled) {background:var(--cx-page-danger);filter:brightness(.94)}
-.mg button:disabled,.mg .unavailable {cursor:not-allowed;opacity:.53}
-.mg :is(button,input,textarea,select,summary):focus-visible {outline:2px solid var(--cx-page-accent);outline-offset:2px}
-.mg button.chosen {border-color:color-mix(in srgb,var(--cx-page-accent) 73%,var(--cx-page-border));
-  background:color-mix(in srgb,var(--cx-page-accent) 6%,var(--cx-page-surface))}
+
+.mg button.chosen {border-color:var(--ui-line);background:var(--ui-hover)}
 .mg .header>.row:first-child {flex-wrap:nowrap;gap:13px}
-.mg .brand {display:grid;place-items:center;flex:none;width:46px;height:46px;color:var(--cx-page-accent);
-  background:color-mix(in srgb,currentColor 10%,transparent);border-radius:14px}
-.mg .nav {margin-block:19px 20px;gap:26px;border-bottom:1px solid var(--cx-page-border)}
-.mg button.tab {border:none;border-radius:0;padding:11px 2px;font-size:14px;border-bottom:2px solid transparent;margin-bottom:-1px}
-.mg button.tab[aria-pressed=true],.mg button.tab:hover:not(:disabled) {background:transparent;color:var(--cx-page-accent);border-color:var(--cx-page-accent)}
-.mg .navCount {min-width:19px;font-size:11px;font-weight:600;text-align:center;background:color-mix(in srgb,currentColor 9%,transparent);border-radius:6px}
-.mg .toast {position:fixed;z-index:99;bottom:max(25px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
-  padding:12px 18px;width:max-content;max-width:90%;border:1px solid var(--cx-page-border);border-radius:var(--cx-page-radius);
-  background:var(--cx-page-surface);box-shadow:0 8px 35px color-mix(in srgb,var(--cx-page-text) 14%,transparent);pointer-events:none}
+
+/* Interaction surfaces. Use the host palette for light, dark and custom themes. */
+.mg {
+  --ui-accent: color-mix(in srgb,#00ad95 60%,var(--cx-page-text));
+  --ui-ok: color-mix(in srgb,#07ab78 62%,var(--cx-page-text));
+  --ui-error: color-mix(in srgb,var(--cx-page-danger) 84%,var(--cx-page-text));
+  --ui-quiet: color-mix(in srgb,var(--cx-page-text-muted) 88%,var(--cx-page-text));
+  --ui-tint: color-mix(in srgb,var(--ui-accent) 8%,var(--cx-page-surface));
+  --ui-hover: color-mix(in srgb,var(--ui-accent) 5%,var(--cx-page-surface));
+  --ui-line: color-mix(in srgb,var(--ui-accent) 29%,var(--cx-page-border));
+  --ui-inset: color-mix(in srgb,var(--cx-page-text) 3.4%,var(--cx-page-surface));
+  --ui-radius: clamp(13px,calc(var(--cx-page-radius) + 3px),18px);
+  --ui-shadow: 0 1px 2px #11162c06,0 5px 20px #11162c05;
+  --ui-ease: cubic-bezier(.2,.8,.2,1);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--ui-accent) 4%,var(--cx-page-bg)),transparent 290px),
+    color-mix(in srgb,var(--ui-accent) 2%,var(--cx-page-bg));
+  font:14px/1.55 "Segoe UI Variable Text","Segoe UI","PingFang SC","Microsoft YaHei UI",system-ui,sans-serif;
+  -webkit-tap-highlight-color:transparent;
+}
+.mg * {scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--cx-page-text) 19%,transparent) transparent}
+.mg :is(button,input,textarea,select) {min-width:0;max-width:100%;margin:0;font:inherit;font-size:13px;color:inherit;letter-spacing:normal}
+.mg button {
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;line-height:18px;padding:8px 12px;
+  background:var(--cx-page-surface);border:1px solid var(--cx-page-border);border-radius:10px;
+  cursor:pointer;touch-action:manipulation;font-weight:570;white-space:nowrap;box-shadow:0 1px 2px #080e2407;
+  transition:background-color .16s,color .16s,border-color .16s,box-shadow .16s,scale .15s var(--ui-ease)
+}
+.mg button.plain {border-color:transparent;background:transparent;color:var(--ui-quiet);padding:7px 9px;box-shadow:none}
+.mg button.mini {padding:7px;min-width:36px;flex:none}
+.mg button:hover:not(:disabled) {background-color:var(--ui-hover);border-color:var(--ui-line)}
+.mg button.plain:hover:not(:disabled) {color:var(--ui-accent);border-color:transparent;background-color:var(--ui-tint)}
+.mg button.primary,.mg button.danger {
+  color:var(--cx-page-bg);background:var(--ui-accent);border-color:transparent;
+  box-shadow:inset 0 1px #ffffff24,0 2px 5px color-mix(in srgb,var(--ui-accent) 18%,transparent)
+}
+.mg button.danger {background:var(--ui-error);box-shadow:none}
+.mg button.primary:hover:not(:disabled) {background-color:color-mix(in srgb,var(--ui-accent) 88%,var(--cx-page-text));border-color:transparent}
+.mg button.danger:hover:not(:disabled) {background-color:color-mix(in srgb,var(--ui-error) 88%,var(--cx-page-text));border-color:transparent}
+.mg button:active:not(:disabled) {scale:.975}
+.mg button:disabled,.mg .unavailable {cursor:not-allowed;opacity:.5;box-shadow:none}
+.mg button[aria-busy] {cursor:progress}
+.mg button[aria-busy] svg[data-icon=refresh] {animation:mg-turn .85s linear infinite}
+.mg button:is(.primary,.danger)[aria-busy]>svg {display:none}
+.mg button:is(.primary,.danger)[aria-busy]::before {
+  content:"";width:15px;height:15px;border:2px solid currentColor;border-right-color:transparent;flex:none;
+  border-radius:50%;animation:mg-turn .65s linear infinite
+}
+@keyframes mg-turn {to{transform:rotate(1turn)}}
+.mg :is(input,button,textarea,select,summary):focus-visible {outline:2px solid var(--ui-accent);outline-offset:2px}
+.mg :is(input:not([type=checkbox],[type=range]),select,textarea) {
+  height:39px;width:100%;padding:8px 11px;line-height:1.4;font-weight:400;
+  background-color:color-mix(in srgb,var(--cx-page-surface) 55%,var(--cx-page-bg));
+  border:1px solid color-mix(in srgb,var(--cx-page-text) 5%,var(--cx-page-border));
+  border-radius:10px;text-overflow:ellipsis;box-shadow:inset 0 1px 2px #050a1605;
+  transition:background-color .16s,border-color .16s,box-shadow .16s
+}
+.mg :is(input:not([type=checkbox],[type=range]),select,textarea):hover:enabled {border-color:var(--ui-line)}
+.mg :is(input:not([type=checkbox],[type=range]),select,textarea):focus {
+  outline:none;border-color:var(--ui-accent);background-color:var(--cx-page-surface);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--ui-accent) 15%,transparent)
+}
+.mg :is(input,textarea)::placeholder {color:var(--cx-page-text-muted);opacity:.85}
+.mg input:read-only:not([type=checkbox],[type=range]),.mg :is(input,select):disabled {background-color:var(--ui-inset);color:var(--ui-quiet)}
+.mg input[type=number]:invalid {border-color:var(--ui-error)}
+.mg :is(select,summary,.toggle) {cursor:pointer;touch-action:manipulation}
+.mg summary {list-style:none}
+.mg summary::-webkit-details-marker {display:none}
+.mg summary::before {
+  content:"";display:inline-block;width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;
+  margin:0 10px 2px 3px;transform:rotate(-45deg);transition:transform .18s var(--ui-ease)
+}
+.mg details[open]>summary::before {transform:rotate(45deg)}
+.mg select {
+  appearance:none;padding-right:32px;
+  background-image:linear-gradient(45deg,transparent 47%,var(--ui-quiet) 48% 66%,transparent 67%),
+    linear-gradient(-45deg,transparent 47%,var(--ui-quiet) 48% 66%,transparent 67%);
+  background-size:7px 7px;background-repeat:no-repeat;background-position:right 16px center,right 12px center
+}
+/* Customizable select retains keyboard, touch, disabled option and type-ahead behavior. */
+@supports (appearance:base-select) {
+  .mg select,.mg select::picker(select) {appearance:base-select}
+  .mg select {align-items:center;white-space:nowrap;overflow:hidden;background-image:none;padding-right:13px}
+  .mg select::picker-icon {
+    content:"";width:8px;height:8px;flex:none;color:var(--ui-quiet);border:solid currentColor;
+    border-width:0 1.6px 1.6px 0;margin:0 1px 4px auto;transform:rotate(45deg);transition:transform .18s
+  }
+  .mg select:open::picker-icon {transform:translateY(3px) rotate(225deg);color:var(--ui-accent)}
+  .mg select::picker(select) {
+    margin-block:5px;padding:5px;border:1px solid var(--cx-page-border);border-radius:13px;
+    background:var(--cx-page-surface);color:var(--cx-page-text);max-width:calc(100vw - 24px);
+    max-height:min(44dvh,330px);overflow:auto;overscroll-behavior:contain;
+    box-shadow:0 4px 9px #0a12200c,0 12px 38px #0a12201f;transition:opacity .14s
+  }
+  .mg option {
+    padding:9px 10px;min-height:37px;border-radius:8px;gap:8px;cursor:pointer;
+    white-space:normal;overflow-wrap:anywhere;font:inherit;line-height:1.45
+  }
+  .mg option::checkmark {order:1;margin-left:auto;font-weight:650}
+  .mg option:checked {background:var(--ui-tint);color:var(--ui-accent);font-weight:600}
+  .mg option:is(:hover,:focus-visible):enabled {background:var(--ui-inset);outline:1px solid var(--ui-line);outline-offset:-1px}
+  .mg option:disabled {cursor:not-allowed;opacity:.5}
+  @starting-style {.mg select:open::picker(select) {opacity:0}}
+}
+.mg input[type=checkbox] {
+  appearance:none;display:grid;place-content:center;flex:none;width:17px;height:17px;
+  border:1.5px solid color-mix(in srgb,var(--cx-page-text) 27%,var(--cx-page-border));
+  border-radius:5px;background:var(--cx-page-surface);padding:0;cursor:pointer;color:var(--cx-page-bg);
+  transition:border-color .16s,background-color .16s,box-shadow .16s
+}
+.mg input[type=checkbox]::before {
+  content:"";width:5px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;
+  transform:translateY(-1px) rotate(45deg) scale(0);transition:transform .18s var(--ui-ease)
+}
+.mg input[type=checkbox]:is(:checked,:indeterminate) {background:var(--ui-accent);border-color:var(--ui-accent)}
+.mg input[type=checkbox]:checked::before {transform:translateY(-1px) rotate(45deg) scale(1)}
+.mg input[type=checkbox]:indeterminate::before {height:0;width:9px;border-width:0 0 2px;transform:none}
+.mg input[type=checkbox]:enabled:hover {border-color:var(--ui-accent);box-shadow:0 0 0 3px var(--ui-tint)}
+.mg .switch input[type=checkbox] {
+  width:35px;height:21px;place-content:center start;padding:2px;border-radius:22px;border:none;
+  background:color-mix(in srgb,var(--cx-page-text) 32%,var(--cx-page-border))
+}
+.mg .switch input[type=checkbox]::before {
+  width:17px;height:17px;border:0;border-radius:50%;background:var(--cx-page-surface);
+  transform:translateX(0);box-shadow:0 1px 3px #0003;transition:transform .21s var(--ui-ease)
+}
+.mg .switch input[type=checkbox]:checked {background:var(--ui-accent)}
+.mg .switch input[type=checkbox]:checked::before {transform:translateX(14px)}
+.mg input[type=checkbox]:disabled {opacity:.48;cursor:not-allowed}
+.mg .field {display:grid;gap:6px;grid-template-columns:minmax(0,1fr);min-width:0;font-size:13px;font-weight:560}
+.mg .toggle {font-size:13px;gap:8px;cursor:pointer;touch-action:manipulation}
+.mg :is(.toast,.feedback) {
+  display:flex;align-items:flex-start;gap:10px;overflow-wrap:anywhere;line-height:1.6;font-size:13px;
+  padding:12px 15px;border-radius:13px;animation:mg-notice .22s var(--ui-ease)
+}
+.mg :is(.toast,.feedback)>svg {color:var(--ui-ok);width:18px;height:18px;margin-top:1px}
+.mg :is(.toast,.feedback).bad,.mg :is(.toast,.feedback).bad>svg {color:var(--ui-error)}
+.mg .toast {
+  position:fixed;z-index:99;bottom:max(24px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;
+  width:max-content;max-width:min(92vw,540px);max-height:40dvh;overflow:auto;
+  border:1px solid var(--cx-page-border);background:var(--cx-page-surface);
+  box-shadow:0 4px 12px #0f172a0d,0 14px 38px #0f172a20;pointer-events:none
+}
+@keyframes mg-notice {from{opacity:0;transform:translateY(7px)}}
+
+/* Brand and section switcher. The moving highlight is a separate layer from its label. */
+.mg .emblem {
+  display:grid;place-items:center;flex:none;width:48px;aspect-ratio:1;border-radius:27%;position:relative;
+  color:white;box-shadow:inset 0 1px 1px #ffffff47,inset 0 0 0 1px #0a12301a,0 4px 12px #1319381c
+}
+.mg .emblem svg {width:94%;height:94%;stroke-width:4.4;overflow:visible}
+.mg .nav {display:flex;align-items:center;gap:5px;margin-block:19px 20px;min-width:0}
+.mg button.tab {
+  position:relative;isolation:isolate;font-size:14px;font-weight:560;flex:none;
+  padding:9px 16px;gap:8px;color:var(--ui-quiet);border-radius:11px;border:0;box-shadow:none;background:transparent
+}
+.mg button.tab::before {
+  content:"";position:absolute;inset:0;z-index:-1;transform-origin:left;border-radius:inherit;
+  transition:background-color .15s
+}
+.mg button.tab:hover:not(:disabled) {background-color:transparent;color:var(--ui-accent)}
+.mg button.tab:hover::before {background:var(--ui-tint)}
+.mg button.tab[aria-pressed=true] {color:var(--ui-accent);font-weight:650}
+.mg button.tab[aria-pressed=true]::before {
+  background:var(--cx-page-surface);box-shadow:inset 0 0 0 1px var(--cx-page-border),0 2px 5px #0e1b3509
+}
+.mg .tab svg {width:17px;height:17px}
+.mg .tab[aria-pressed=true] svg {stroke-width:2.1}
+.mg .pager button:last-child {flex-direction:row-reverse}
+.mg :is(.pager,.page) button {gap:4px}
+@container (max-width:670px) {
+  .mg .emblem {width:40px}
+  .mg .nav {margin-block:12px 15px;gap:3px}
+  .mg button.tab {min-height:44px;gap:5px;font-size:13px;padding:8px}
+  .mg :is(button,button.mini,button.plain,.toggle,summary) {min-height:44px}
+  .mg button.mini {min-width:44px}
+  .mg :is(input:not([type=checkbox]),select,textarea) {min-height:44px;font-size:16px}
+  .mg input[type=checkbox] {width:19px;height:19px}
+  .mg .switch input[type=checkbox] {width:38px;height:23px;padding:3px}
+  .mg .switch input[type=checkbox]:checked::before {transform:translateX(15px)}
+  .mg option {min-height:44px}
+}
+@container (max-width:450px) {
+  .mg button.tab {flex:1 1 auto;flex-direction:column;gap:3px;min-height:56px;padding:5px 3px;font-size:12px;line-height:1.35}
+  .mg .nav .tab svg {display:block;width:18px;height:18px}
+}
+
 .mg .badge {width:fit-content;font-size:11.5px;font-weight:550;line-height:1.5;flex:none;padding:4px 9px;gap:5px;border-radius:30px;
   color:var(--cx-page-text-muted);background:color-mix(in srgb,currentColor 8%,transparent);white-space:nowrap}
 .mg .badge::before {content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.mg :is(.match,.running,.related,.demoLink,.defaultModel) {color:var(--cx-page-accent)}
-.mg :is(.blocked,.severe,.error,.replay,.low,.bad,.alert,.warning,.weak) {color:var(--cx-page-danger)}
+.mg :is(.match,.running,.related,.demoLink,.defaultModel) {color:var(--ui-accent)}
+.mg :is(.blocked,.severe,.error,.replay,.low,.bad,.alert,.warning,.weak) {color:var(--ui-error)}
 .mg .summary,.mg .warning,.mg .replayAlert {padding:12px 15px;border-radius:calc(var(--cx-page-radius)*.85);font-size:13px}
-.mg .summary {background:color-mix(in srgb,var(--cx-page-accent) 7%,transparent)}
-.mg .warning,.mg .replayAlert {background:color-mix(in srgb,var(--cx-page-danger) 7%,transparent)}
-.mg .summary>svg {color:var(--cx-page-accent);width:21px;height:21px}
+.mg .summary {background:color-mix(in srgb,var(--ui-accent) 7%,transparent)}
+.mg .warning,.mg .replayAlert {background:color-mix(in srgb,var(--ui-error) 7%,transparent)}
+.mg .summary>svg {color:var(--ui-accent);width:21px;height:21px}
 .mg .workspace>.warning,.mg .batch,.mg .taskFilter {margin-bottom:15px}
 .mg .batch>div {flex:1;min-width:145px}
 .mg .switchRail {gap:3px;background:color-mix(in srgb,var(--cx-page-text) 5%,transparent);padding:3px;border-radius:calc(var(--cx-page-radius)*.8)}
 .mg button.rail {flex:1;min-height:31px;padding:5px 11px;border:none;color:var(--cx-page-text-muted);background:transparent;font-size:12px}
-.mg button.rail[aria-pressed=true] {color:var(--cx-page-accent);background:var(--cx-page-surface);
+.mg button.rail[aria-pressed=true] {color:var(--ui-accent);background:var(--cx-page-surface);
   box-shadow:0 1px 4px color-mix(in srgb,var(--cx-page-text) 11%,transparent)}
 
-/* Forms and reports share the same accessible, scrollable dialog. */
-.mg .popup {margin:auto;padding:21px;width:min(625px,94vw);max-width:calc(100vw - 20px);max-height:90vh;max-height:90dvh;
-  overflow:hidden;overscroll-behavior:contain;color:var(--cx-page-text);background:var(--cx-page-surface);
-  border:1px solid var(--cx-page-border);border-radius:var(--cx-page-radius);box-shadow:0 15px 80px color-mix(in srgb,var(--cx-page-text) 13%,transparent)}
-.mg .popup[open] {display:flex;flex-direction:column;animation:mg-reveal .2s ease-out}
-.mg .popup::backdrop {background:color-mix(in srgb,var(--cx-page-text) 24%,transparent);backdrop-filter:blur(4px)}
-.mg .popup>.line,.mg .popup>.row {flex:none}
-.mg .popup>.line {flex-wrap:nowrap}
-.mg .popup>.line h2 {min-width:0;flex:1}
-.mg .dialogBody {display:flex;flex-direction:column;gap:13px;margin-block:12px 17px;padding:4px;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain}
-.mg .dialogBody>* {min-width:0;flex:none}
-.mg .popup>.row {padding-top:15px;justify-content:flex-end;border-top:1px solid var(--cx-page-border)}
-.mg .alert {max-height:18dvh;overflow:auto;padding-bottom:12px}
-.mg .field {display:grid;gap:6px;grid-template-columns:minmax(0,1fr);min-width:0;font-size:13px;font-weight:510}
-.mg :is(input:not([type=checkbox]),select,textarea) {height:39px;width:100%;padding:8px 11px;background:var(--cx-page-bg);
-  border:1px solid var(--cx-page-border);border-radius:calc(var(--cx-page-radius)*.65);text-overflow:ellipsis;font-weight:400}
-.mg select {cursor:pointer}
 .mg textarea {min-height:100px;height:108px;resize:vertical;line-height:1.65;white-space:pre-wrap}
 .mg textarea:read-only {color:var(--cx-page-text-muted)}
-.mg input[type=checkbox] {width:16px;height:16px;flex:none;cursor:pointer;accent-color:var(--cx-page-accent)}
-.mg input[type=range] {padding:0;border:none;accent-color:var(--cx-page-accent);cursor:pointer;background:transparent}
+.mg input[type=range] {padding:0;border:none;accent-color:var(--ui-accent);cursor:pointer;background:transparent}
 .mg .grid {grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
 .mg .checks {flex-wrap:wrap;gap:12px;min-height:38px}
-.mg .toggle {font-size:13px;gap:8px;cursor:pointer;touch-action:manipulation}
 .mg .separator {border-top:1px solid var(--cx-page-border)}
 .mg .linkslot {gap:5px}
 .mg .samples {grid-template-columns:repeat(3,minmax(0,1fr))}
 .mg .sample {gap:9px;padding:14px;border:1px solid var(--cx-page-border);border-radius:var(--cx-page-radius);align-content:start}
 .mg .offlineResult {border-top:1px solid var(--cx-page-border);padding-top:18px;scroll-margin:12px}
-.mg .override summary,.mg .scope summary {cursor:pointer;color:var(--cx-page-accent);font-size:13px;padding-block:7px}
+.mg .override summary,.mg .scope summary {cursor:pointer;color:var(--ui-accent);font-size:13px;padding-block:7px}
 .mg .override[open] summary,.mg .scope[open] summary {margin-bottom:5px}
 
 /* Agent catalogue and selection */
 .mg .quickLayout {display:grid;grid-template-columns:minmax(0,1fr) clamp(286px,30%,358px);align-items:start;gap:18px}
 .mg .quickSide {position:sticky;top:0}
-.mg .quickQueue {gap:14px;overflow:hidden;background:linear-gradient(165deg,color-mix(in srgb,var(--cx-page-accent) 6%,var(--cx-page-surface)),var(--cx-page-surface) 52%)}
+.mg .quickQueue {gap:14px;overflow:hidden;background:linear-gradient(165deg,color-mix(in srgb,var(--ui-accent) 6%,var(--cx-page-surface)),var(--cx-page-surface) 52%)}
 .mg .emptyQueue {display:grid;justify-items:center;align-content:center;text-align:center;padding:26px 4px 7px;gap:8px}
 .mg .emptyQueue h3 {font-size:16px;margin-top:21px}
-.mg .emptyQueue button {min-height:32px;color:var(--cx-page-accent)}
+.mg .emptyQueue button {min-height:32px;color:var(--ui-accent)}
 .mg .groupFilters {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}
 .mg .searchBar>svg {color:var(--cx-page-text-muted)}
 .mg .searchBar>input {flex:1;min-width:0}
 .mg .modelActions {margin-block:-4px;gap:4px}
 .mg .modelActions button {font-size:12px}
-.mg .modelActions button.picked {color:var(--cx-page-accent)}
+.mg .modelActions button.picked {color:var(--ui-accent)}
 .mg .quickControls {display:grid;gap:8px;min-width:0;padding-top:14px;border-top:1px solid var(--cx-page-border)}
 .mg .quickControls>.row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:4px}
 .mg .quickControls button {padding-inline:6px}
 .mg .quickControls .plain {padding:2px 7px;min-height:28px;font-size:12px}
-.mg .chosenCount {font-size:15px;font-variant-numeric:tabular-nums;color:var(--cx-page-accent)}
+.mg .chosenCount {font-size:15px;font-variant-numeric:tabular-nums;color:var(--ui-accent)}
 .mg .selectedModels {display:grid;gap:6px;max-height:40dvh;overflow:auto;padding:2px}
 .mg button.chip,.mg button.recentOpen {justify-content:space-between;text-align:left;white-space:normal;width:100%;gap:8px;padding:10px 12px}
 .mg button.chip>span,.mg button.recentOpen>div {min-width:0}
@@ -128,13 +272,13 @@
 .mg button.recentOpen {padding:15px 18px;border-radius:var(--cx-page-radius)}
 .mg .recentOpen b {display:block;margin-block:3px;font-size:14px}
 .mg .externalBox {padding:13px 16px;text-align:center}
-.mg .externalBox button {white-space:normal;color:var(--cx-page-accent)}
+.mg .externalBox button {white-space:normal;color:var(--ui-accent)}
 .mg .modelList {display:grid;min-width:0;grid-template-columns:minmax(0,1fr);gap:7px}
 .mg .modelChoice {display:grid;min-width:0;align-items:center;gap:12px;grid-template-columns:auto minmax(0,1fr) minmax(0,.85fr);
   padding:13px 14px;cursor:pointer;border:1px solid var(--cx-page-border);border-radius:calc(var(--cx-page-radius)*.8);
   touch-action:manipulation;overflow-wrap:anywhere;transition:background .16s,border-color .16s}
-.mg .modelChoice:is(.picked,:focus-within) {background:color-mix(in srgb,var(--cx-page-accent) 5%,transparent);border-color:var(--cx-page-accent)}
-.mg .modelChoice:hover {border-color:color-mix(in srgb,var(--cx-page-accent) 66%,var(--cx-page-border))}
+.mg .modelChoice:is(.picked,:focus-within) {background:color-mix(in srgb,var(--ui-accent) 5%,transparent);border-color:var(--ui-accent)}
+.mg .modelChoice:hover {border-color:color-mix(in srgb,var(--ui-accent) 66%,var(--cx-page-border))}
 .mg .choiceTitle,.mg .choiceInfo {display:grid;min-width:0;gap:3px}
 .mg .choiceTitle code {color:var(--cx-page-text-muted)}
 .mg .choiceTitle .row {gap:4px 8px}
@@ -150,21 +294,21 @@
   max-height:52dvh;overflow:auto;padding:3px;overscroll-behavior:contain}
 .mg button.lookupItem {min-height:56px;white-space:normal;text-align:left;justify-content:space-between}
 .mg button.lookupItem div {min-width:0;flex:1}
-.mg button.lookupItem svg {color:var(--cx-page-accent)}
+.mg button.lookupItem svg {color:var(--ui-accent)}
 .mg button.lookupItem b {display:block;margin-bottom:3px}
 .mg .metrics,.mg .rules,.mg .reportStats,.mg .steps,.mg .layout {display:grid;gap:14px;min-width:0}
 .mg .metrics {grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:17px}
 .mg button.tile {display:flex;justify-content:space-between;padding:14px 18px;font-size:13px;color:var(--cx-page-text-muted);
   border-radius:var(--cx-page-radius)}
 .mg .tile strong {font-size:23px;font-weight:620;line-height:1.2;color:var(--cx-page-text);font-variant-numeric:tabular-nums}
-.mg .tile.chosen,.mg .tile.chosen strong {color:var(--cx-page-accent)}
+.mg .tile.chosen,.mg .tile.chosen strong {color:var(--ui-accent)}
 .mg .layout {grid-template-columns:clamp(246px,27%,315px) minmax(0,1fr);gap:18px;align-items:start}
 .mg .task-switch {display:none;min-width:0}
 .mg .tasks {display:grid;gap:9px;max-height:80dvh;overflow:auto;position:sticky;top:0;min-width:0;padding:2px}
 .mg button.task {display:grid;justify-items:stretch;grid-template-columns:minmax(0,1fr);gap:9px;
   text-align:left;white-space:normal;border-radius:var(--cx-page-radius);padding:14px 16px}
 .mg .task b {font-size:14px;min-width:0;flex:1}
-.mg .task[aria-pressed=true] b {color:var(--cx-page-accent)}
+.mg .task[aria-pressed=true] b {color:var(--ui-accent)}
 .mg .task .note {font-size:11px}
 .mg .task code {color:var(--cx-page-text-muted)}
 .mg .detail {gap:16px}
@@ -182,19 +326,19 @@
 .mg .reportStats strong {font-size:19px;font-variant-numeric:tabular-nums}
 .mg .failure {display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding-block:5px}
 .mg .failure>div:nth-child(2) {flex:1;min-width:min(182px,100%)}
-.mg .failureIcon {color:var(--cx-page-danger);background:color-mix(in srgb,currentColor 6%,transparent);flex:none}
+.mg .failureIcon {color:var(--ui-error);background:color-mix(in srgb,currentColor 6%,transparent);flex:none}
 .mg .failureIcon svg {width:23px;height:23px}
 .mg .failure h3 {margin-bottom:3px}
 .mg .taskReportActions {gap:3px;justify-content:flex-end;margin-block:-7px}
-.mg .taskReportActions button {font-size:12px;color:var(--cx-page-accent)}
+.mg .taskReportActions button {font-size:12px;color:var(--ui-accent)}
 /* Confidence controls */
 .mg .guardBar,.mg .rulePreview,.mg .hookControls,.mg .floorControls,.mg .scanStudio {
   padding:13px 15px;border:1px solid var(--cx-page-border);border-radius:var(--cx-page-radius)}
 .mg .guardBar,.mg .floorControls,.mg .rulePreview,.mg .scanStudio {
-  background:color-mix(in srgb,var(--cx-page-accent) 5%,var(--cx-page-surface))}
+  background:color-mix(in srgb,var(--ui-accent) 5%,var(--cx-page-surface))}
 .mg .guardBar {gap:8px;padding:10px 14px}
 .mg .guardBar .note {margin-top:2px}
-.mg .guardBar button,.mg .policy h3,.mg .limitValue,.mg .rulePreview strong {color:var(--cx-page-accent)}
+.mg .guardBar button,.mg .policy h3,.mg .limitValue,.mg .rulePreview strong {color:var(--ui-accent)}
 .mg .policy,.mg .floorControls,.mg .hookControls,.mg .hookPreview,.mg .rulePreview {
   display:grid;grid-template-columns:minmax(0,1fr);gap:9px;min-width:0;font-size:13px}
 .mg .policy>h3,.mg .policy h3 {display:flex;align-items:center;gap:6px}
@@ -208,10 +352,10 @@
 .mg .hookControls>.line {gap:2px}
 .mg .limitValue {font-size:24px;font-variant-numeric:tabular-nums;line-height:1}
 .mg .rangePair {display:grid;grid-template-columns:minmax(0,1fr) 85px;align-items:center;gap:12px}
-.mg .rangePair input[type=range] {padding:0;border:0;accent-color:var(--cx-page-accent);cursor:pointer;background:transparent}
+.mg .rangePair input[type=range] {padding:0;border:0;accent-color:var(--ui-accent);cursor:pointer;background:transparent}
 .mg .presets {display:grid;gap:6px;grid-template-columns:repeat(5,minmax(0,1fr))}
 .mg button.preset {padding:5px 2px;font-size:12px;min-height:34px}
-.mg button.preset[aria-pressed=true] {background:var(--cx-page-accent);color:var(--cx-page-bg);border-color:transparent}
+.mg button.preset[aria-pressed=true] {background:var(--ui-accent);color:var(--cx-page-bg);border-color:transparent}
 
 .mg .scopeList {gap:4px;max-height:43dvh;overflow:auto;padding:3px}
 .mg .scopeChoice,.mg .policyTarget {display:flex;gap:12px;align-items:center;justify-content:space-between;padding:11px 0;font-size:13px}
@@ -219,21 +363,21 @@
 .mg .scopeChoice>span {flex:1;min-width:0}
 .mg label.scopeChoice {border-bottom:1px solid var(--cx-page-border);cursor:pointer}
 .mg .scopeChoice small {flex:none}
-.mg .scopeChoice:has(:checked) b {color:var(--cx-page-accent)}
+.mg .scopeChoice:has(:checked) b {color:var(--ui-accent)}
 .mg .simSample,.mg .simulator {padding:13px 15px;border-radius:var(--cx-page-radius);background:color-mix(in srgb,var(--cx-page-text) 4%,transparent);
   gap:8px;font-size:13px}
-.mg .simulator {background:color-mix(in srgb,var(--cx-page-accent) 6%,var(--cx-page-surface));gap:5px}
+.mg .simulator {background:color-mix(in srgb,var(--ui-accent) 6%,var(--cx-page-surface));gap:5px}
 .mg .simRows {gap:7px}
 .mg .simMode {display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 1fr auto;gap:8px;font-variant-numeric:tabular-nums}
 .mg .simMode strong {text-align:right}
 .mg .simMode b {background:color-mix(in srgb,currentColor 7%,transparent);padding:2px 11px;border-radius:20px;font-size:12px}
-.mg .simMode b:not(.low) {color:var(--cx-page-accent)}
+.mg .simMode b:not(.low) {color:var(--ui-accent)}
 .mg .simStrip {display:flex;align-items:center;gap:4px}
-.mg .simStrip i {flex:1;min-width:0;max-width:42px;height:11px;border-radius:4px;background:var(--cx-page-accent)}
-.mg .simStrip i.hit {background:var(--cx-page-danger)}
+.mg .simStrip i {flex:1;min-width:0;max-width:42px;height:11px;border-radius:4px;background:var(--ui-accent)}
+.mg .simStrip i.hit {background:var(--ui-error)}
 .mg .simStrip i.na {background:var(--cx-page-border)}
 .mg .whatIf>.note {padding:9px 11px;border:1px dashed var(--cx-page-border);border-radius:var(--cx-page-radius)}
-.mg .replayAlert .row {color:var(--cx-page-danger);margin-bottom:5px}
+.mg .replayAlert .row {color:var(--ui-error);margin-bottom:5px}
 .mg .replayAlert p {margin-top:3px}
 .mg .demoWait {display:grid;justify-items:center;gap:29px;padding-block:50px}
 .mg .reportMeta code {display:block;margin-bottom:4px}
@@ -244,10 +388,8 @@
 .mg .reportStats {border-top:0;padding-top:1px}
 
 /* Progress and fingerprint */
-.mg .printArt {position:relative;isolation:isolate;display:grid;place-items:center;flex:none;width:74px;height:74px;color:var(--cx-page-accent)}
+.mg .printArt {position:relative;isolation:isolate;display:grid;place-items:center;flex:none;width:74px;height:74px;color:var(--ui-accent)}
 .mg .ridge {width:100%;height:100%;stroke-width:3.4;stroke:currentColor}
-.mg .brandPrint {width:32px;height:32px}
-.mg .brandPrint .ridge {stroke-width:4.3}
 .mg .ridge path {stroke-dasharray:1;animation:mg-write .9s ease-out both}
 .mg .ridge path:nth-child(2) {animation-delay:55ms}
 .mg .ridge path:nth-child(3) {animation-delay:110ms}
@@ -261,17 +403,16 @@
 .mg .laser {position:absolute;height:2px;inset:3% -6% auto;border-radius:5px;box-shadow:0 0 11px currentColor;background:currentColor;
   animation:mg-sweep 1.7s ease-in-out infinite alternate}
 .mg .idlePrint .laser {animation-iteration-count:2}
-.mg .brandPrint :is(.wave,.laser) {display:none}
 .mg .scanStudio {gap:16px;padding:22px 22px 15px;overflow:hidden;background:linear-gradient(130deg,
-  color-mix(in srgb,var(--cx-page-accent) 9%,var(--cx-page-surface)),var(--cx-page-surface))}
+  color-mix(in srgb,var(--ui-accent) 9%,var(--cx-page-surface)),var(--cx-page-surface))}
 .mg .scanStudio>.row {padding:12px 9px;gap:28px;flex-wrap:nowrap}
 .mg .scanStudio .printArt {width:60px;height:60px}
 .mg .scanTitle h3 {font-size:17px;margin-bottom:4px}
-.mg .liveTime {display:inline-block;min-width:39px;color:var(--cx-page-accent);font-weight:600;font-variant-numeric:tabular-nums}
+.mg .liveTime {display:inline-block;min-width:39px;color:var(--ui-accent);font-weight:600;font-variant-numeric:tabular-nums}
 .mg .steps {gap:9px}
 .mg .steps>div {display:flex;align-items:center;gap:10px;min-width:0;color:var(--cx-page-text-muted);padding-top:10px;
   border-top:2px solid var(--cx-page-border);font-size:13px}
-.mg .steps :is(.done,.current) {color:var(--cx-page-accent);border-color:currentColor}
+.mg .steps :is(.done,.current) {color:var(--ui-accent);border-color:currentColor}
 .mg .steps>div>span {display:grid;place-items:center;width:26px;height:26px;border-radius:50%;flex:none;
   font-size:12px;background:color-mix(in srgb,currentColor 9%,transparent)}
 .mg .steps .current>span {animation:mg-pulse 1.3s ease-in-out infinite alternate}
@@ -287,18 +428,18 @@
 .mg .win {display:flex;align-items:center;gap:14px}
 .mg .winner {flex:1;min-width:0}
 .mg .winner b {font-size:18px;font-weight:650;overflow-wrap:anywhere}
-.mg .heroPct {font-size:clamp(21px,4cqw,32px);letter-spacing:-.7px;color:var(--cx-page-accent);font-variant-numeric:tabular-nums}
+.mg .heroPct {font-size:clamp(21px,4cqw,32px);letter-spacing:-.7px;color:var(--ui-accent);font-variant-numeric:tabular-nums}
 .mg .target,.mg .decision,.mg .weak {font-size:13px;gap:5px;overflow-wrap:anywhere}
 .mg .target b,.mg .decision {font-variant-numeric:tabular-nums}
 .mg .target {padding-top:6px}
 .mg .decision {padding:9px 11px;border-radius:calc(var(--cx-page-radius)*.7);background:color-mix(in srgb,currentColor 5%,transparent)}
-.mg .low,.mg .weak {color:var(--cx-page-danger)}
+.mg .low,.mg .weak {color:var(--ui-error)}
 .mg .weak {display:flex;align-items:center;gap:8px;font-size:12px}
 .mg .pixel {display:grid;flex:none;place-items:center;width:24px;height:24px;padding:2px;
-  background:color-mix(in srgb,currentColor 10%,transparent);border-radius:6px;color:var(--cx-page-accent)}
-.mg .pixel.tone1 {color:color-mix(in srgb,var(--cx-page-accent) 55%,var(--cx-page-text))}
-.mg .pixel.tone2 {color:color-mix(in srgb,var(--cx-page-accent) 45%,var(--cx-page-danger))}
-.mg .pixel.tone3 {color:color-mix(in srgb,var(--cx-page-accent) 78%,var(--cx-page-text-muted))}
+  background:color-mix(in srgb,currentColor 10%,transparent);border-radius:6px;color:var(--ui-accent)}
+.mg .pixel.tone1 {color:color-mix(in srgb,var(--ui-accent) 55%,var(--cx-page-text))}
+.mg .pixel.tone2 {color:color-mix(in srgb,var(--ui-accent) 45%,var(--ui-error))}
+.mg .pixel.tone3 {color:color-mix(in srgb,var(--ui-accent) 78%,var(--cx-page-text-muted))}
 .mg .pixel svg {fill:currentColor;stroke:none;shape-rendering:crispEdges;width:100%;height:100%}
 .mg .win .pixel {width:52px;height:52px;border-radius:12px;padding:6px}
 .mg .win .pixel svg {animation:mg-pixels .74s steps(9) both}
@@ -312,22 +453,22 @@
 .mg progress {appearance:none;min-width:0;width:100%;height:7px;border:none;border-radius:9px;overflow:hidden;
   background:color-mix(in srgb,var(--cx-page-text) 7%,transparent)}
 .mg progress::-webkit-progress-bar {background:transparent}
-.mg progress::-webkit-progress-value {background:color-mix(in srgb,var(--cx-page-accent) 56%,transparent);border-radius:9px}
-.mg progress::-moz-progress-bar {background:var(--cx-page-accent)}
+.mg progress::-webkit-progress-value {background:color-mix(in srgb,var(--ui-accent) 56%,transparent);border-radius:9px}
+.mg progress::-moz-progress-bar {background:var(--ui-accent)}
 .mg .rank strong {text-align:right;font-size:13px;font-weight:550;grid-column:-2}
-.mg .first strong,.mg .first code {color:var(--cx-page-accent);font-weight:650}
+.mg .first strong,.mg .first code {color:var(--ui-accent);font-weight:650}
 .mg .rankHeader {padding-top:6px}
 .mg .rank code {overflow:visible;overflow-wrap:anywhere;white-space:normal}
 .mg .rank strong {white-space:nowrap}
-.mg .rank.reference code {color:var(--cx-page-accent);font-weight:650}
+.mg .rank.reference code {color:var(--ui-accent);font-weight:650}
 .mg .rank progress {height:6px}
-.mg .rank.first progress::-webkit-progress-value {background:var(--cx-page-accent)}
-.mg button.expandRanks {width:100%;color:var(--cx-page-accent);background:color-mix(in srgb,currentColor 4%,transparent)}
+.mg .rank.first progress::-webkit-progress-value {background:var(--ui-accent)}
+.mg button.expandRanks {width:100%;color:var(--ui-accent);background:color-mix(in srgb,currentColor 4%,transparent)}
 .mg .sampleList {display:grid;gap:9px;grid-template-columns:minmax(0,1fr)}
 .mg .samplePicker {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .mg button.sampleBtn {justify-content:space-between;flex-direction:row-reverse;white-space:nowrap;font-size:13px;gap:4px}
 .mg .sampleBtn svg {transform:rotate(90deg);transition:transform .2s ease;width:14px}
-.mg .sampleBtn[aria-expanded=true] {color:var(--cx-page-accent);border-color:currentColor}
+.mg .sampleBtn[aria-expanded=true] {color:var(--ui-accent);border-color:currentColor}
 .mg .sampleBtn[aria-expanded=true] svg {transform:rotate(-90deg)}
 .mg .sampleReview {display:grid;gap:9px;padding:12px;grid-template-columns:minmax(0,1fr);
   font-size:13px;border-radius:var(--cx-page-radius);background:color-mix(in srgb,var(--cx-page-text) 4%,transparent);
@@ -340,7 +481,7 @@
 
 .mg .spectrumBox {margin-top:12px}
 .mg .spectrumBox .line {gap:3px}
-.mg svg.spectrum {width:100%;height:52px;stroke:none;fill:var(--cx-page-accent)}
+.mg svg.spectrum {width:100%;height:52px;stroke:none;fill:var(--ui-accent)}
 .mg .spectrum rect {transform-origin:bottom;animation:mg-grow .48s ease-out}
 .mg .spectrum rect:nth-child(2n) {opacity:.72}
 @keyframes mg-grow {from{transform:scaleY(.08)}}
@@ -353,8 +494,8 @@
 .mg .dayHeader:first-child {margin-top:0}
 .mg .recordLine {display:flex;align-items:center;gap:8px;padding:2px 9px;border:1px solid var(--cx-page-border);
   border-radius:calc(var(--cx-page-radius)*.85);min-width:0}
-.mg .recordLine:focus-within,.mg .recordLine:hover,.mg .recordLine.picked {border-color:color-mix(in srgb,var(--cx-page-accent) 65%,var(--cx-page-border));
-  background:color-mix(in srgb,var(--cx-page-accent) 4%,transparent)}
+.mg .recordLine:focus-within,.mg .recordLine:hover,.mg .recordLine.picked {border-color:color-mix(in srgb,var(--ui-accent) 65%,var(--cx-page-border));
+  background:color-mix(in srgb,var(--ui-accent) 4%,transparent)}
 .mg .recordLine>input {margin-left:6px}
 .mg button.recordOpen {display:grid;align-items:center;flex:1;grid-template-columns:126px minmax(0,1fr) 85px 98px;text-align:left;
   padding:11px 8px;min-width:0;white-space:normal;gap:12px;background:transparent;border:none}
@@ -367,20 +508,20 @@
 .mg .reportScore strong {font-size:16px;line-height:1.5;letter-spacing:-.25px}
 .mg .recordLine .batchCompare {padding-inline:7px;font-size:12px}
 .mg .compareEntry {gap:6px;border:1px solid var(--cx-page-border);padding:15px;border-radius:var(--cx-page-radius)}
-.mg .compareEntry button {justify-self:end;color:var(--cx-page-accent);font-size:12px}
+.mg .compareEntry button {justify-self:end;color:var(--ui-accent);font-size:12px}
 .mg .compareBar {display:grid;grid-template-columns:auto minmax(0,1fr) 65px;gap:9px;align-items:center;font-size:13px;margin-top:7px}
 .mg .compareBar strong {text-align:right;font-variant-numeric:tabular-nums}
-.mg .changeNote {background:color-mix(in srgb,var(--cx-page-accent) 7%,transparent);border-radius:var(--cx-page-radius);padding:11px}
+.mg .changeNote {background:color-mix(in srgb,var(--ui-accent) 7%,transparent);border-radius:var(--cx-page-radius);padding:11px}
 .mg .trend {padding:12px 0 3px;border-top:1px solid var(--cx-page-border)}
 .mg .traceBox {position:relative;width:100%;height:111px}
 .mg .trace,.mg .traceTargets {position:absolute;inset:0;width:100%;height:100%}
 .mg .trace * {vector-effect:non-scaling-stroke}
-.mg .trace .series {stroke:var(--cx-page-accent);stroke-width:2;stroke-dasharray:1;animation:mg-write .8s ease-out both}
+.mg .trace .series {stroke:var(--ui-accent);stroke-width:2;stroke-dasharray:1;animation:mg-write .8s ease-out both}
 .mg .trace .axis {stroke:var(--cx-page-border);stroke-width:1}
-.mg .trace .cutoff {stroke:var(--cx-page-danger);opacity:.7;stroke-width:1;stroke-dasharray:4 5}
+.mg .trace .cutoff {stroke:var(--ui-error);opacity:.7;stroke-width:1;stroke-dasharray:4 5}
 .mg .trace .rim {stroke:var(--cx-page-surface);stroke-width:10}
-.mg .trace .pin {stroke:var(--cx-page-accent);stroke-width:7}
-.mg .trace .dot.under .pin {stroke:var(--cx-page-danger)}
+.mg .trace .pin {stroke:var(--ui-accent);stroke-width:7}
+.mg .trace .dot.under .pin {stroke:var(--ui-error)}
 .mg .trace .dot.missing .pin {stroke:var(--cx-page-surface);stroke-width:5}
 .mg .trace .dot.missing .rim {stroke:var(--cx-page-text-muted);stroke-width:8}
 .mg .trace .dot.inspecting .rim {stroke:var(--cx-page-text);stroke-width:11}
@@ -389,7 +530,7 @@
 .mg .axisNames small {font-size:11px;font-variant-numeric:tabular-nums}
 .mg .traceTargets {display:flex}
 .mg button.traceTarget {flex:1;min-width:0;padding:0;border:none;background:transparent;border-radius:6px}
-.mg button.traceTarget:hover:not(:disabled) {background:color-mix(in srgb,var(--cx-page-accent) 5%,transparent)}
+.mg button.traceTarget:hover:not(:disabled) {background:color-mix(in srgb,var(--ui-accent) 5%,transparent)}
 .mg .trendReadout {display:flex;align-items:baseline;flex-wrap:wrap;font-size:12px;gap:2px 10px;margin:6px 0;
   font-variant-numeric:tabular-nums}
 .mg .trendReadout .note {flex:1;min-width:min(160px,100%)}
@@ -415,7 +556,7 @@
   .mg .quickSide,.mg .quickQueue {display:contents}
   .mg .emptyQueue,.mg .quickSide:not(.hasSelection) .quickControls {display:none}
   .mg .quickControls {order:4;gap:5px;position:sticky;z-index:1;bottom:0;padding:10px 13px;
-    border:1px solid color-mix(in srgb,var(--cx-page-accent) 23%,var(--cx-page-border));
+    border:1px solid color-mix(in srgb,var(--ui-accent) 23%,var(--cx-page-border));
     background:var(--cx-page-surface);box-shadow:0 -5px 24px color-mix(in srgb,var(--cx-page-text) 6%,transparent);
     border-radius:var(--cx-page-radius)}
   .mg .selectedModels {grid-template-columns:repeat(2,minmax(0,1fr));max-height:32dvh}
@@ -453,22 +594,15 @@
   .mg .override summary,.mg .scope summary {padding-block:12px}
   .mg button {padding:8px 9px}
   .mg button.mini {min-width:44px}
-  .mg :is(input:not([type=checkbox]),select,textarea) {font-size:16px;min-height:44px}
-  .mg input[type=checkbox] {width:19px;height:19px}
   .mg .header {gap:8px;flex-wrap:nowrap}
   .mg .header>.row:first-child {gap:9px;min-width:0}
   .mg .header>.row:last-child {gap:1px;flex-wrap:nowrap;flex:none}
   .mg .header .note {font-size:11px}
   .mg .header button.demoLink {padding-inline:8px;gap:4px;font-size:12px}
-  .mg .brand {width:39px;height:39px;border-radius:11px}
-  .mg .brandPrint {width:27px;height:27px}
   .mg h1 {font-size:18px;line-height:1.45}
   .mg h2 {font-size:16px}
   .mg .card {padding:13px}
   .mg .row {gap:5px}
-  .mg .nav {margin-block:11px 14px;gap:10px;justify-content:space-between}
-  .mg button.tab {font-size:13px;gap:4px}
-  .mg .tab svg {width:14px}
   .mg .metrics {gap:7px;margin-bottom:12px}
   .mg button.tile {padding:10px 11px;font-size:12px}
   .mg .tile strong {font-size:21px}
@@ -487,13 +621,8 @@
   .mg .hookControls .row button {padding-inline:7px}
   .mg .policy {gap:7px}
   .mg .presets {gap:4px}
-  .mg .popup[open] {width:min(95vw,600px);padding:14px}
-  .mg .popup>.row {padding-top:10px;flex-wrap:wrap}
-  .mg .popup>.row button {flex:1;padding-inline:4px}
-  .mg .dialogBody {margin-block:10px;padding:3px}
   .mg .grid {grid-template-columns:minmax(0,1fr)}
   .mg .checks {gap:0 14px}
-  .mg .toast {bottom:max(16px,env(safe-area-inset-bottom))}
   .mg .quickControls {padding:7px 10px 10px}
   .mg .quickControls .plain {min-height:44px}
   .mg .quickControls .line {margin-top:-4px}
@@ -527,13 +656,10 @@
 @container (max-width:385px) {
   .mg .groupFilters {gap:7px}
   .mg select {padding-inline:6px}
-  .mg .tab svg,.mg .searchBar>svg,.mg .quickControls button svg,.mg .demoLink svg {display:none}
-  .mg .nav {gap:4px}
+  .mg .quickControls button svg,.mg .demoLink svg {display:none}
   .mg .quick .line {gap:5px}
   .mg .quick h2 {font-size:15px}
-  .mg .header>.row:first-child .brand {display:none}
   .mg button.tile {padding:9px 7px}
-  .mg .popup[open] {padding:11px}
   .mg button.rail {padding-inline:6px}
   .mg .trend>.line .switchRail {min-width:100%}
   .mg .modelActions {font-size:12px}
@@ -546,8 +672,6 @@
   .mg .quickControls>.row button {font-size:13px}
 }
 @container (max-width:285px) {
-  .mg button.tab {padding-inline:0;font-size:12px}
-  .mg .navCount {display:none}
   .mg .header {gap:3px}
   .mg .header .note {font-size:10px}
   .mg .card {padding:11px}
@@ -565,23 +689,18 @@
   .mg .reportWhen {display:grid}
 }
 /* The phone workspace owns the outer scroll area. */
-@media (max-width:800px) {
-  .mg .nav {padding-inline-end:13px}
-}
+
 @media (max-height:510px) {
   .mg .quickControls {position:static}
-  .mg .popup[open] {max-height:98dvh;padding-block:6px}
-  .mg .dialogBody {margin-block:4px}
 }
 @media (prefers-reduced-motion:reduce) {
   .mg *,.mg *::before,.mg *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .mg .laser,.mg .wave {display:none}
 }
 .mg button[aria-busy=true] {cursor:progress;opacity:.72}
-.mg .popup {container-type:inline-size}
 .mg .win {display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;
   padding:17px 18px;border-radius:var(--cx-page-radius);border:1px solid var(--cx-page-border);
-  background:linear-gradient(115deg,color-mix(in srgb,var(--cx-page-accent) 5%,var(--cx-page-surface)),var(--cx-page-surface) 60%)}
+  background:linear-gradient(115deg,color-mix(in srgb,var(--ui-accent) 5%,var(--cx-page-surface)),var(--cx-page-surface) 60%)}
 .mg .win .heroNumber {grid-column:-2}
 .mg .swatch {width:54px;height:54px;display:block;image-rendering:pixelated;border-radius:5px;flex:none}
 .mg .compareEntry .swatch {width:42px;height:42px}
@@ -598,18 +717,17 @@
 @keyframes mg-appear {from{opacity:.1;transform:translateY(6px)}to{transform:none;opacity:1}}
 @keyframes mg-dotfade {0%,64%{opacity:1}100%{opacity:0}}
 @keyframes mg-focus {0%,60%{opacity:0}100%{opacity:1}}
-.mg .brandPrint .ridge path {animation:none}
 .mg .printArt {overflow:clip;overflow-clip-margin:28px}
 .mg .rankRows {border:1px solid var(--cx-page-border);border-radius:var(--cx-page-radius);padding:0 12px}
 .mg .rank,.mg .popup .rank {padding-block:9px}
 .mg .rank+.rank {border-top:1px solid color-mix(in srgb,var(--cx-page-border) 80%,transparent)}
 .mg .rank .mark {color:var(--cx-page-text-muted)}
-.mg .rank.first .mark,.mg .rank.reference .mark {color:var(--cx-page-accent)}
+.mg .rank.first .mark,.mg .rank.reference .mark {color:var(--ui-accent)}
 .mg .rank code {font-family:inherit;font-size:13px;font-weight:530}
 .mg .rank.first code {font-weight:650}
 .mg .policy select {font-weight:500}
-.mg .policy button.connectHelp {justify-content:flex-start;color:var(--cx-page-accent);font-size:12px;
-  background:color-mix(in srgb,var(--cx-page-accent) 6%,var(--cx-page-surface));white-space:normal}
+.mg .policy button.connectHelp {justify-content:flex-start;color:var(--ui-accent);font-size:12px;
+  background:color-mix(in srgb,var(--ui-accent) 6%,var(--cx-page-surface));white-space:normal}
 .mg .choiceTitle .row .mark,.mg .choiceTitle .row .pixel {width:21px;height:21px;flex:none;padding:2px}
 .mg .policyTarget .badge {align-self:start}
 .mg .policySwitch {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -621,7 +739,7 @@
 .mg .tile[aria-pressed=true] span {font-weight:620}
 .mg .guardBar>.row {margin-left:auto}
 .mg .guardBar .shieldNote {display:flex;align-items:center;gap:7px}
-.mg .guardBar .shieldNote svg {color:var(--cx-page-accent)}
+.mg .guardBar .shieldNote svg {color:var(--ui-accent)}
 .mg .taskGroup {padding:5px 3px 1px;display:flex;align-items:center;gap:9px}
 .mg .taskGroup::after {content:"";height:1px;background:var(--cx-page-border);flex:1}
 .mg .guardBar .guardIntro {min-width:0;flex:1}
@@ -629,15 +747,15 @@
 /* Native Codex consent stays beside the switch on both page sizes. */
 .mg .guardBar .setupLink {margin-top:8px;padding-top:6px;border-top:1px solid var(--cx-page-border);gap:5px}
 .mg .setupLink .note {flex:1;min-width:min(145px,100%)}
-.mg button.startGuard {color:var(--cx-page-accent);padding-inline:5px}
+.mg button.startGuard {color:var(--ui-accent);padding-inline:5px}
 .mg .hookControls {min-width:0;gap:7px;border:1px solid var(--cx-page-border);
   background:color-mix(in srgb,var(--cx-page-text) 2%,var(--cx-page-surface))}
 .mg .hookControls:is([data-mode=review],[data-mode=ready]),.mg .policy:has(.toggle input:checked)>.hookControls {
-  border-color:color-mix(in srgb,var(--cx-page-accent) 30%,var(--cx-page-border));
-  background:color-mix(in srgb,var(--cx-page-accent) 4%,var(--cx-page-surface))}
+  border-color:color-mix(in srgb,var(--ui-accent) 30%,var(--cx-page-border));
+  background:color-mix(in srgb,var(--ui-accent) 4%,var(--cx-page-surface))}
 .mg .hookControls h3 {font-size:13px}
 .mg .hookControls h3 svg,.mg .hookControls summary,.mg .hookControls .current,
-.mg .hookControls .done {color:var(--cx-page-accent)}
+.mg .hookControls .done {color:var(--ui-accent)}
 .mg .hookControls .hookPreview {padding-top:0;border-top:0;gap:8px}
 .mg .hookControls :is(.reviewBox,.scriptReview,.manualReview,.whyHook) {min-width:0}
 .mg .reviewBox {display:grid;grid-template-columns:minmax(0,1fr);gap:5px;padding:10px;
@@ -650,7 +768,7 @@
 .mg .hookControls .hookActions {justify-content:space-between;gap:5px}
 .mg .hookActions:empty {display:none}
 .mg .hookControls .hookActions .plain {padding-inline:0}
-.mg .hookControls .hookActions button:first-child {color:var(--cx-page-accent)}
+.mg .hookControls .hookActions button:first-child {color:var(--ui-accent)}
 .mg .hookControls .hookError {font-size:12px}
 .mg .hookControls .primary,.mg .hookSummary button.connectHelp {width:100%;justify-content:center;font-size:13px}
 .mg .setupSteps {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-block:1px}
@@ -659,7 +777,7 @@
 .mg .setupSteps .current,.mg .setupSteps .done {border-color:currentColor;font-weight:600}
 .mg .setupSteps b {font-size:11px;line-height:17px;background:color-mix(in srgb,currentColor 10%,transparent);
   width:17px;text-align:center;border-radius:50%}
-.mg .setupSteps .current b {color:var(--cx-page-bg);background:var(--cx-page-accent)}
+.mg .setupSteps .current b {color:var(--cx-page-bg);background:var(--ui-accent)}
 @container (max-width:520px) {
   .mg .hookControls summary {padding-block:8px;min-height:36px}
   .mg .hookControls .hookActions button {min-height:38px}
@@ -724,12 +842,12 @@
 /* The card remains readable inside the Host's narrow mobile panel. */
 .mg .workCard {display:grid;grid-template-columns:minmax(0,1fr);gap:9px;min-width:0;padding:10px 14px;
   border:1px solid var(--cx-page-border);border-radius:var(--cx-page-radius)}
-.mg .workCard.enabled {background:linear-gradient(112deg,color-mix(in srgb,var(--cx-page-accent) 6%,var(--cx-page-surface)),var(--cx-page-surface))}
+.mg .workCard.enabled {background:linear-gradient(112deg,color-mix(in srgb,var(--ui-accent) 6%,var(--cx-page-surface)),var(--cx-page-surface))}
 .mg .workTitle,.mg .workBadge,.mg .workGuideRow>span {display:inline-flex;align-items:center;gap:6px;font-size:13px}
-.mg .workTitle svg,.mg .workCard button.plain {color:var(--cx-page-accent)}
-.mg .workBadge,.mg .workGuideRow>span {padding:3px 9px;background:color-mix(in srgb,var(--cx-page-accent) 12%,var(--cx-page-surface));
-  border-radius:24px;color:var(--cx-page-accent);font-size:12px;font-weight:600}
-.mg .checking .workBadge {color:var(--cx-page-text);outline:1px solid var(--cx-page-accent)}
+.mg .workTitle svg,.mg .workCard button.plain {color:var(--ui-accent)}
+.mg .workBadge,.mg .workGuideRow>span {padding:3px 9px;background:color-mix(in srgb,var(--ui-accent) 12%,var(--cx-page-surface));
+  border-radius:24px;color:var(--ui-accent);font-size:12px;font-weight:600}
+.mg .checking .workBadge {color:var(--cx-page-text);outline:1px solid var(--ui-accent)}
 .mg .workStats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-block:10px;border-block:1px solid var(--cx-page-border)}
 .mg .workStat {display:grid;align-content:start;text-align:center;gap:2px;padding-inline:4px}
 .mg .workStat+.workStat {border-inline-start:1px solid var(--cx-page-border)}
@@ -751,14 +869,13 @@
 .mg .taskPrefs {margin-bottom:15px}
 .mg .taskPrefs>div,.mg .archiveFoot>.note,.mg .archiveDetails .line>div {flex:1 1 220px}
 .mg .taskPrefs b {font-size:13px;font-weight:620}
-.mg .quickPrefs {justify-content:flex-start;border-block:1px solid var(--cx-page-border);padding:4px 0}
 .mg .quickPrefs .note {flex:1 1 190px}
-.mg .quickPrefs .plain {padding-inline:3px;color:var(--cx-page-accent)}
+.mg .quickPrefs .plain {padding-inline:3px;color:var(--ui-accent)}
 .mg .quickControls .toggle {font-size:13px}
 .mg :is(.targetPicker,.switchTarget,.archiveDetails) {
   display:grid;grid-template-columns:minmax(0,1fr);gap:9px;min-width:0;padding:12px 14px;
-  background:color-mix(in srgb,var(--cx-page-accent) 4%,var(--cx-page-surface));
-  border:1px solid color-mix(in srgb,var(--cx-page-accent) 18%,var(--cx-page-border));
+  background:color-mix(in srgb,var(--ui-accent) 4%,var(--cx-page-surface));
+  border:1px solid color-mix(in srgb,var(--ui-accent) 18%,var(--cx-page-border));
   border-radius:var(--cx-page-radius)}
 .mg .targetPicker>.line {margin-top:-5px}
 .mg .targetPicker code,.mg .switchTarget code {font-weight:560;user-select:text}
@@ -769,7 +886,7 @@
 .mg .defaultsForm .summary>div {min-width:0}
 .mg .archiveRail {justify-self:start;max-width:100%}
 .mg .archiveRail button.rail {flex:0 1 auto}
-.mg .archiveDetails .plain {color:var(--cx-page-danger)}
+.mg .archiveDetails .plain {color:var(--ui-error)}
 .mg .archiveFoot {border-top:1px solid var(--cx-page-border);padding-top:12px}
 .mg button.recordOpen .reportInfo {white-space:normal;overflow-wrap:anywhere}
 .mg .archiveRead .warning {flex-wrap:wrap}
@@ -779,7 +896,6 @@
   .mg .taskPrefs b {grid-area:1/1}
   .mg .taskPrefs .note {grid-area:2/1/3/-1}
   .mg .taskPrefs button {grid-area:1/2}
-  .mg .quickPrefs {gap:0;padding:2px 0 7px}
   .mg .quickPrefs .note {flex-basis:100%}
   .mg .timingGrid {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .mg .timingGrid .field:last-child:not([hidden]) {grid-column:1/-1}
@@ -793,9 +909,8 @@
   .mg .defaultShortcuts {gap:4px}
 }
 
-.mg .popup>.row button,.mg .quickControls>.row button {white-space:normal;overflow-wrap:anywhere}
+.mg .quickControls>.row button {white-space:normal;overflow-wrap:anywhere}
 .mg .targetPicker .searchBar {min-width:0}
-.mg .popup>.row button {line-height:1.4}
 .mg .targetPicker .note {font-variant-numeric:tabular-nums}
 
 @container (min-width:285px) and (max-width:555px){
@@ -804,4 +919,213 @@
 }
 @container (max-width:284px){
   .mg .timingGrid {grid-template-columns:minmax(0,1fr)}
+}
+/* The fingerprint tile matches the plugin's launcher icon. */
+.mg .emblem {background:linear-gradient(145deg,#14bba9,#008477 57%,#005e61)}
+.mg .emblem svg {stroke-width:3.7}
+.mg .emblem path:not(.emblem-outline) {stroke:#a6ffef}
+.mg .emblem path {stroke-dasharray:1;animation:mg-write .68s var(--ui-ease) backwards}
+.mg .emblem .emblem-arc {animation-delay:80ms}
+.mg .emblem .emblem-ring {animation-delay:140ms}
+.mg .emblem .emblem-print {animation-delay:200ms}
+.mg .header .note {margin-top:2px}
+.mg .navCount {display:inline-grid;place-items:center;min-width:19px;padding-inline:4px;font-size:11px;font-weight:600;
+  line-height:19px;background:color-mix(in srgb,currentColor 9%,transparent);border-radius:7px;font-variant-numeric:tabular-nums}
+.mg .sheet {container-type:inline-size}
+.mg .sheet.caution:not(:has(.form,.review)) {width:min(490px,94vw)}
+.mg .sheet:has(.demoPanel,.compareBody,.ranking) {width:min(730px,94vw)}
+.mg .sheet .alert {line-height:1.55}
+.mg .sheet .form {gap:14px}
+.mg .sheet .summary {border-radius:12px}
+.mg .sheet .section-title {display:flex;gap:8px;align-items:center}
+.mg .section-title svg {color:var(--ui-accent)}
+.mg .sheet .defaultsForm .rulePreview {border-radius:12px;background:var(--ui-tint)}
+.mg .sheet .defaultsForm .summary {background:var(--ui-inset)}
+.mg .sheet .defaultsForm .separator {margin-block:3px}
+.mg .sheet .targetPicker {padding:14px;border-radius:13px}
+.mg .sheet .switchTarget {gap:6px}
+.mg .sheet .switchTarget code+ .note {border-top:1px solid var(--ui-line);padding-top:8px;margin-top:3px}
+.mg .quickPrefs {border:none;background:var(--ui-hover);border-radius:11px;padding:4px 12px}
+.mg .quickPrefs button {font-size:13px}
+.mg .quick .searchBar,.mg .sheet .searchBar {position:relative}
+.mg :is(.quick,.sheet) .searchBar>svg {position:absolute;left:13px;display:block;pointer-events:none}
+.mg :is(.quick,.sheet) .searchBar input[type=search] {padding-left:37px}
+.mg .card.quickQueue {
+  background:radial-gradient(ellipse at top,color-mix(in srgb,var(--ui-accent) 10%,var(--cx-page-surface)),var(--cx-page-surface) 64%)
+}
+.mg .emptyQueue .idlePrint {
+  width:86px;height:86px;padding:12px;border-radius:50%;background:var(--ui-tint);
+  box-shadow:0 0 0 10px var(--ui-hover),0 0 0 11px var(--ui-line)
+}
+.mg .emptyQueue .idlePrint .laser {inset:4% 3% auto}
+.mg .emptyQueue .note {max-width:270px}
+.mg .modelChoice {border-radius:12px}
+.mg .modelChoice.picked {background:var(--ui-hover);border-color:var(--ui-line)}
+.mg .modelChoice.picked .choiceTitle b,.mg .chosenCount {color:var(--ui-accent)}
+.mg .choiceTitle small.defaultModel {border-radius:6px;padding:1px 6px;background:var(--ui-tint)}
+.mg .choiceInfo span {color:var(--ui-quiet)}
+.mg .selectedModels .chip {border-color:var(--ui-line);border-radius:10px}
+.mg .chip svg {transition:transform .16s}
+.mg .chip:hover svg {transform:rotate(90deg)}
+.mg .quickSide .quickControls button {white-space:normal}
+.mg .tile span {display:flex;align-items:center;gap:9px}
+.mg .tile span svg {width:18px;height:18px;color:var(--ui-accent)}
+.mg .tile[data-metric=scheduled] svg {color:var(--cx-page-accent)}
+.mg .tile[data-metric=alerts] svg {color:color-mix(in srgb,#fb992d 65%,var(--cx-page-text))}
+.mg .tile[data-metric=blocked] svg {color:var(--ui-error)}
+.mg button.tile,.mg button.task,.mg .recentOpen,.mg .externalBox {box-shadow:var(--ui-shadow);border-radius:var(--ui-radius)}
+.mg .tile.chosen,.mg .task.chosen {background:var(--ui-hover);border-color:color-mix(in srgb,var(--ui-accent) 70%,var(--cx-page-border))}
+.mg .task .badge {white-space:normal}
+.mg .taskPrefs .note {margin-top:2px}
+.mg .taskPrefs b {font-size:14px}
+.mg .taskPrefs button {color:var(--ui-accent)}
+.mg .detail>.line:first-child button[aria-label="删除任务"] {color:var(--ui-error)}
+.mg .detail .ident {background:var(--ui-inset);border-radius:12px}
+.mg .ident>svg {color:var(--ui-accent)}
+.mg .detail .guardBar,.mg .detail .workCard {border-radius:13px}
+.mg .guardBar {background:var(--ui-hover);border-color:var(--ui-line)}
+.mg .guardBar .line .guardIntro {flex:1 1 165px}
+.mg .win {border-radius:14px;border-color:var(--ui-line);background:linear-gradient(110deg,var(--ui-hover),var(--ui-tint))}
+.mg .compareBody .reportStats {border:0;background:var(--ui-inset);border-radius:13px;padding:13px 16px}
+.mg .compareBody .reportStats strong {margin-bottom:0}
+.mg .compareBody .compareEntry {border-radius:13px}
+.mg .badge:is(.match,.recovered) {color:var(--ui-ok)}
+.mg .badge:is(.low,.error,.mismatch,.blocked,.severe,.replay) {color:var(--ui-error)}
+.mg .badge.running::before {animation:mg-pulse .86s ease-in-out infinite alternate}
+.mg .scopeList,.mg .lookupResults {scroll-padding-block:6px}
+.mg .hookPreview code,.mg .alert,.mg .form {overflow-wrap:anywhere}
+@container (min-width:900px) {
+  .mg .tile span svg {width:31px;height:31px;padding:6px;background:color-mix(in srgb,currentColor 9%,transparent);border-radius:10px}
+  .mg button.tile {padding:13px 16px}
+}
+@container (max-width:720px) {
+  .mg .tile span {gap:5px}
+  .mg .tile span svg {width:15px;height:15px}
+  .mg .quickSide .quickControls {padding-bottom:max(10px,env(safe-area-inset-bottom));box-shadow:0 -5px 16px #101d2d0b}
+  .mg .taskPrefs {margin-bottom:11px}
+}
+@container (max-width:555px) {
+  .mg .quickPrefs {padding:0 10px 9px}
+  .mg .tile span svg {display:none}
+  .mg .sheet .targetPicker {padding:10px}
+  .mg .sheet .form {gap:12px}
+  .mg .sheet .switch {min-height:44px}
+  .mg .compareBody .reportStats {padding:10px}
+}
+@container (max-width:450px) {
+  .mg .tab .navCount {position:absolute;top:3px;left:calc(50% + 11px);min-width:15px;max-width:30px;line-height:15px;font-size:10px;padding-inline:3px}
+  .mg button.tab {flex:1 1 0}
+}
+@container (max-width:385px) {
+  .mg .header .emblem {width:35px}
+  .mg .header .note {font-size:11px}
+  .mg .header>.row:last-child button.demoLink {border:none;padding:5px;font-size:12px;background:transparent;box-shadow:none}
+  .mg .header>.row:first-child {gap:8px}
+  .mg .header>.row:first-child>div:last-child {min-width:0}
+}
+@container (max-width:330px) {
+  .mg .header {flex-wrap:wrap;gap:4px}
+  .mg .header>.row:last-child {margin-left:auto}
+  .mg .header .note {display:none}
+  .mg .header .emblem {width:31px}
+  .mg h1 {font-size:16px}
+  .mg .nav .tab .navCount {display:none}
+  .mg .card.quick {padding-inline:10px}
+}
+@media (max-width:620px) {
+  .mg .sheet.caution:not(:has(.form,.review)),.mg .sheet:has(.demoPanel,.compareBody,.ranking) {width:100%}
+}
+
+/* Dialog chrome stays still while long forms and reports scroll independently. */
+.mg .sheet {
+  --sheet-gap:22px;
+  --sheet-start:translateY(12px) scale(.975);
+  flex-direction:column;
+  position:fixed;inset:0;margin:auto;padding:0;width:min(650px,94vw);max-width:calc(100vw - 24px);
+  max-height:min(92dvh,calc(100dvh - 32px));overflow:hidden;overscroll-behavior:contain;
+  color:var(--cx-page-text);background:var(--cx-page-surface);border:1px solid var(--cx-page-border);
+  border-radius:21px;box-shadow:0 6px 20px #040b2114,0 28px 88px #040b213d;
+  opacity:0;transform:var(--sheet-start);
+  transition:opacity .16s,transform .2s var(--ui-ease),display .2s allow-discrete,overlay .2s allow-discrete
+}
+.mg .sheet[open] {display:flex;opacity:1;transform:none}
+.mg .sheet:not([open]),.mg .sheet:not([open])::backdrop {pointer-events:none}
+.mg .sheet::backdrop {
+  background:rgb(7 15 32 / 38%);backdrop-filter:blur(5px);opacity:0;
+  transition:opacity .19s,display .2s allow-discrete,overlay .2s allow-discrete
+}
+.mg .sheet[open]::backdrop {opacity:1}
+@starting-style {
+  .mg .sheet[open] {opacity:0;transform:var(--sheet-start)}
+  .mg .sheet[open]::backdrop {opacity:0}
+}
+.mg .sheet-head,.mg .sheet-actions {
+  display:flex;align-items:center;flex:none;gap:11px;padding:16px var(--sheet-gap)
+}
+.mg .sheet-head {
+  flex-wrap:nowrap;border-bottom:1px solid var(--cx-page-border);
+  background:linear-gradient(105deg,var(--ui-hover),transparent 76%)
+}
+.mg .sheet-head h2 {
+  margin:0;min-width:0;flex:1;max-height:18dvh;overflow:auto;
+  overflow-wrap:anywhere;font-size:18px;line-height:1.4;font-weight:660
+}
+.mg .sheet-head button {border-radius:50%;color:var(--ui-quiet)}
+.mg .sheet-icon {
+  display:grid;place-items:center;flex:none;width:37px;height:37px;border-radius:12px;
+  color:var(--ui-accent);background:color-mix(in srgb,var(--ui-accent) 12%,var(--cx-page-surface))
+}
+.mg .sheet-icon svg {width:20px;height:20px}
+.mg .caution .sheet-icon {background:color-mix(in srgb,var(--ui-error) 10%,var(--cx-page-surface));color:var(--ui-error)}
+.mg .caution .sheet-head {background:linear-gradient(110deg,color-mix(in srgb,var(--ui-error) 5%,transparent),transparent)}
+.mg .sheet-body {
+  display:flex;flex-direction:column;min-width:0;min-height:0;gap:14px;margin:0;
+  padding:19px var(--sheet-gap) 21px;overflow:auto;overscroll-behavior:contain;
+  scroll-padding:12px;overflow-wrap:anywhere;line-height:1.6
+}
+.mg .sheet-body>* {min-width:0;flex:none}
+.mg .sheet-body>.note {font-size:13.5px;color:var(--ui-quiet)}
+.mg .sheet-body>code {background:var(--ui-inset);padding:10px 12px;border-radius:9px;overflow-wrap:anywhere}
+.mg .sheet-actions {
+  flex-wrap:wrap;justify-content:flex-end;gap:9px;border-top:1px solid var(--cx-page-border);
+  background:color-mix(in srgb,var(--cx-page-text) 1.8%,var(--cx-page-surface))
+}
+.mg .sheet-actions button {min-width:84px;min-height:39px;padding-inline:16px;white-space:normal;overflow-wrap:anywhere}
+.mg .sheet .feedback {
+  margin:0 var(--sheet-gap) 14px;max-height:19dvh;overflow:auto;flex:none;
+  background:var(--ui-tint);border-radius:10px
+}
+.mg .sheet .feedback.bad {background:color-mix(in srgb,var(--ui-error) 7%,var(--cx-page-surface))}
+.mg .sheet-body.review {animation:mg-review .23s var(--ui-ease)}
+@keyframes mg-review {from{opacity:0;transform:translateX(10px)}}
+@media (max-width:620px) {
+  .mg .sheet {
+    --sheet-gap:clamp(13px,4.4vw,21px);--sheet-start:translateY(36px);
+    width:100%;max-width:none;max-height:calc(100dvh - max(12px,env(safe-area-inset-top)));
+    margin:auto 0 0;border-radius:22px 22px 0 0;border-width:1px 0 0;
+  }
+  .mg .sheet-head {padding-block:11px;gap:9px}
+  .mg .sheet-head h2 {font-size:17px}
+  .mg .sheet-actions {padding-block:11px max(12px,env(safe-area-inset-bottom));flex-wrap:nowrap;gap:8px}
+  .mg .sheet-actions button {min-width:0;min-height:44px;padding-inline:6px;flex:1 1 0;gap:5px}
+  .mg .sheet-actions button:only-child {flex:auto}
+  .mg .sheet-actions button:last-child:not(:only-child) {flex-grow:1.45}
+  .mg .sheet-body {padding-block:14px 18px;gap:12px}
+  .mg .sheet .feedback {margin-bottom:10px;padding:9px 12px}
+}
+@media (max-height:500px) {
+  .mg .sheet {max-height:calc(100dvh - 6px)}
+  .mg .sheet :is(.sheet-head,.sheet-actions) {padding-block:5px}
+  .mg .sheet .sheet-body {padding-block:10px}
+  .mg .sheet .feedback {margin-bottom:5px;max-height:16dvh}
+}
+@media (prefers-reduced-motion:reduce) {
+  .mg *,.mg *::before,.mg *::after,.mg dialog::backdrop {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .mg select::picker(select) {transition:none}
+}
+@media (forced-colors:active) {
+  .mg input[type=checkbox],.mg .switch input[type=checkbox],.mg select {appearance:auto;background-image:none}
+  .mg input[type=checkbox]::before {display:none}
+  .mg :is(button,input,select,textarea):focus {outline:2px solid Highlight}
+  .mg button[aria-pressed=true] {outline:2px solid Highlight;outline-offset:-2px}
 }

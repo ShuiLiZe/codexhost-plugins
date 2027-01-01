@@ -79,7 +79,7 @@ export function demoPanel({call,popup,button}) {
   for(const [key,label] of demos){
     const b=button(label,null,()=>load(key),'rail');b.dataset.mode=key;tabs.append(b);
   }
-  popup('体验样本 · 无需调用 API',panel);
+  popup('体验样本 · 无需调用 API',panel,null,null,'primary',null,'spark');
   return load(active);
 }
 

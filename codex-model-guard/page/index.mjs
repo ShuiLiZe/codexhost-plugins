@@ -1,6 +1,6 @@
 import {workCard} from './work.mjs';
 import {busyAction,isWork,canReview} from '../shared/work.mjs';
-import {el,icon,input,field,note,select} from './ui.mjs';
+import {el,icon,input,field,note,select,tabs,present,feedback,productMark} from './ui.mjs';
 import {editor} from './form.mjs';
 import {defaultsDialog} from './defaults.mjs';
 import {planText,ruleText} from '../shared/defaults.mjs';
@@ -10,7 +10,7 @@ import {findItem} from './picker.mjs';
 import {ranking} from './results.mjs';
 import {demoPanel,offlinePanel} from './lab.mjs';
 import {historyView,compare,badge,taskTitle as title,recordTitle,eventLabel} from './reports.mjs';
-import {trend,progressSection,timerUpdate,duration,stamp as date,fingerprint as printMark} from './insights.mjs';
+import {trend,progressSection,timerUpdate,duration,stamp as date} from './insights.mjs';
 import {labels,isCodex,taskState as stateName,needsReview,ruleDescription} from '../shared/rules.mjs';
 
 const line=(...parts)=>el('div','line',...parts);
@@ -21,7 +21,7 @@ const code=text=>el('code','',text);
 
 export async function mount(root,api) {
   const shell=el('main','mg');
-  const top=el('div','header'), nav=el('nav','nav'),body=el('div','workspace'),foot=el('footer','');
+  const top=el('header','header'), nav=el('nav','nav'),body=el('div','workspace'),foot=el('footer','');
   const toast=el('div','toast');toast.hidden=true;toast.setAttribute('role','status');
   shell.append(top,nav,body,foot,toast);root.replaceChildren(shell);
   let state,models=[],activeId='',tab='quick',timer,dialog,toastTimer,closed=false,sequence=0,blob,filter='all';
@@ -46,8 +46,8 @@ export async function mount(root,api) {
   };
   const notify=(message,bad=false)=>{
     if(closed)return;
-    const out=bad&&dialog?dialog.querySelector('.alert'):toast;
-    out.textContent=message;out.hidden=false;out.classList.toggle('bad',bad);
+    const out=bad&&dialog?.open?dialog.querySelector('.alert'):toast;
+    feedback(out,message,bad);
     if(out===toast){clearTimeout(toastTimer);toastTimer=setTimeout(()=>{toast.hidden=true;},5000);}
   };
   async function execute(fn,node) {
@@ -65,44 +65,58 @@ export async function mount(root,api) {
     b.onclick=()=>execute(fn,b);
     return b;
   }
-  function popup(title,content,label,fn,style='primary',report) {
-    const d=el('dialog','popup');dialog?.close();dialog=d;
+  function popup(title,content,label,fn,style='primary',report,symbol=style==='danger'?'warning':label?'settings':'file') {
+    const d=el('dialog','popup sheet');dialog?.close();dialog=d;
     const close=()=>{if(d.open)d.close();};
-    const alert=el('div','alert');alert.hidden=true;alert.setAttribute('role','alert');
+    const head=heading(title,2),mark=el('span','sheet-icon');
+    const alert=el('div','alert feedback');alert.hidden=true;alert.setAttribute('role','alert');
+    const setTitle=(name,key,caution)=>{
+      d.setAttribute('aria-label',name);
+      d.classList.toggle('caution',caution);
+      mark.replaceChildren(icon(key));
+      head.textContent=name;
+    };
+    const saving=()=>!!d.querySelector('.sheet-actions .submit[aria-busy]');
+    const dismiss=()=>{if(!saving())close();};
+    d.addEventListener('cancel',e=>{if(saving())e.preventDefault();});
     // A validation message describes the draft that produced it.
     d.addEventListener('input',()=>{alert.hidden=true;});
     d.addEventListener('change',()=>{alert.hidden=true;});
-    const next=label?button(label,null,async()=>{
+    const next=label?button(label,style==='danger'?symbol:'save',async()=>{
       alert.hidden=true;
       const result=await fn();
       if(!result?.review){close();return;}
       // Keep unsaved controls alive so Back, Escape and a failed save can
       // return to the exact same draft without re-entering a key.
       const r=result.review,body=d.querySelector('.dialogBody'),footer=d.lastElementChild;
-      const head=d.querySelector('h2'),scroll=body.scrollTop;
-      head.textContent=r.title;d.setAttribute('aria-label',r.title);body.hidden=footer.hidden=true;
-      const details=el('div','dialogBody',r.content);
+      const scroll=body.scrollTop;
+      setTitle(r.title,r.style==='danger'?'warning':'transfer',r.style==='danger');
+      body.hidden=footer.hidden=true;
+      const details=el('div','dialogBody sheet-body review',r.content);
       const back=()=>{
         alert.hidden=true;details.remove();actions.remove();d.oncancel=null;
-        head.textContent=title;d.setAttribute('aria-label',title);body.hidden=footer.hidden=false;
+        setTitle(title,symbol,style==='danger');body.hidden=footer.hidden=false;
         body.scrollTop=scroll;next.focus({preventScroll:true});
       };
-      const cancel=button('返回编辑',null,back);
-      const accept=button(r.label,null,async()=>{
+      const cancel=button('返回编辑','prev',back);
+      const accept=button(r.label,'save',async()=>{
         alert.hidden=true;cancel.disabled=true;
         try{await r.save();close();}finally{cancel.disabled=false;}
-      },r.style||'primary');
-      const actions=row(cancel,accept);
-      d.oncancel=e=>{e.preventDefault();if(!cancel.disabled)back();};
+      },'submit '+(r.style||'primary'));
+      const actions=el('div','row sheet-actions',cancel,accept);
+      d.oncancel=e=>{e.preventDefault();if(!cancel.disabled&&!saving())back();};
       alert.before(details);d.append(actions);cancel.focus({preventScroll:true});
-    },style):null;
-    d.setAttribute('aria-label',title);
-    d.append(line(heading(title,2),button('关闭','close',close,'plain',true)),
-      el('div','dialogBody',content),alert,report?
+    },'submit '+style):null;
+    setTitle(title,symbol,style==='danger');
+    const cancel=button(label?'取消':'完成',label?null:'save',dismiss,label?'':'primary');
+    if(style==='danger')cancel.autofocus=true;
+    const body=el('div','dialogBody sheet-body',content);
+    const actions=report?
         row(button('导出 JSON','download',()=>download('fingerprint-'+report.time+'.json',{built:report.built||state.built,event:report})),
-          button('返回列表',null,close,'primary')):row(button(label?'取消':'完成',null,close),next));
-    d.onclose=()=>{if(dialog===d)dialog=null;d.remove();};
-    shell.append(d);d.showModal();
+          button('返回列表','prev',dismiss,'primary')):row(cancel,next);
+    actions.classList.add('sheet-actions');
+    d.append(el('div','line sheet-head',mark,head,button('关闭','close',dismiss,'plain',true)),body,alert,actions);
+    present(shell,d,()=>{if(dialog===d)dialog=null;});
   }
   function download(name,value) {
     if(blob)URL.revokeObjectURL(blob);
@@ -123,7 +137,7 @@ export async function mount(root,api) {
       usesThread(t)?note('将在宿主内创建 3 个独立会话，沿用 Agent 账号和权限，会话保留在历史中。'):null,
       note(canReview(t)?'手动复查计入恢复轮次。符合条件后可自动解禁，待继续会话将开始新一轮。':
         t.blocked?'复查不会自动恢复通道。':isWork(t)?'手动检测计入工作保护。连续强错配会禁用模型并停止受影响的会话。':t.autoBlock?'手动检测同样计入连续异常。':'本任务仅告警，不会自动禁用。')],
-      usesThread(t)?'确认创建并检测':'开始检测',()=>mutate('run',t,{consent:true}));
+      usesThread(t)?'确认创建并检测':'开始检测',()=>mutate('run',t,{consent:true}),'primary',null,'test');
   }
   function protect(t) {
     const rotate=button('轮换本机令牌','refresh',()=>popup('轮换本机令牌？',note('之前导出的配置将立即失效，需重新导出并导入。'),'轮换',()=>mutate('rotate',t),'danger'));
@@ -148,7 +162,7 @@ export async function mount(root,api) {
     popup('删除任务？',[heading(t.name),code(t.model),
       el('div','summary',icon('history'),note('保留 '+count+' 条现有记录和可用样本。可从「历史 → 已归档」查看或单独清除。')),
       note(t.native?'停止该任务的定时检测，移除它的禁用规则并取消待继续会话。':'移除本机访问令牌，已导出的防护地址会失效。原始供应商保持不变。')],
-      '删除任务',async()=>{await mutate('remove',t);notify(count?'任务已删除。历史已单独归档。':'任务已删除。');},'danger');
+      '删除任务',async()=>{await mutate('remove',t);notify(count?'任务已删除。历史已单独归档。':'任务已删除。');},'danger',null,'trash');
   }
   async function detach() {
     const p=await call('hookPreview');
@@ -266,7 +280,8 @@ export async function mount(root,api) {
     const tiles=el('div','metrics',metrics.map(([label,value,key])=>{
       const b=button(label,null,()=>{filter=key;render();},'tile '+(key===filter?'chosen':''));
       b.setAttribute('aria-pressed',String(key===filter));
-      b.replaceChildren(el('span','',label),el('strong','',String(value)));return b;
+      b.dataset.metric=key;
+      b.replaceChildren(el('span','',icon({all:'grid',scheduled:'clock',alerts:'warning',blocked:'lock'}[key]),label),el('strong','',String(value)));return b;
     }));
     const visible=tasks.filter(t=>filter==='all'||(filter==='scheduled'&&t.scheduled&&(!t.blocked||canReview(t)))||(filter==='alerts'&&needsReview(t))||(filter==='blocked'&&t.blocked));
     const current=visible.find(t=>t.id===activeId)??visible[0];
@@ -297,13 +312,13 @@ export async function mount(root,api) {
   }
   function render() {
     const listTop=body.querySelector('.tasks')?.scrollTop??0;
-    top.replaceChildren(row(el('div','brand',printMark('brandPrint')),el('div','',heading('模型指纹守卫',1),
+    if(!top.childElementCount)top.append(row(productMark(),el('div','',heading('模型指纹守卫',1),
       note('Dubias · '+models.length+' 个参考型号 · 本机评分'))),
       row(button('体验演示','spark',demo,'demoLink'),button('刷新','refresh',async()=>{
         await refresh();if(tab==='quick')await quick.load(true);
       },'plain',true)));
     nav.setAttribute('aria-label','指纹守卫页面');
-    nav.replaceChildren(...[['quick','快速检测','test'],['guard','监测任务','shield'],['history','历史','history'],['manual','离线','file']].map(([k,title,symbol])=>{
+    tabs(nav,[['quick','快速检测','test'],['guard','监测任务','shield'],['history','历史','history'],['manual','离线','file']].map(([k,title,symbol])=>{
       const b=button(title,symbol,async()=>{
         if(k==='manual'&&!offline)offline=await offlinePanel({models,button,call,popup,notify});
         if(k==='history'&&tab!=='history')reports.open();

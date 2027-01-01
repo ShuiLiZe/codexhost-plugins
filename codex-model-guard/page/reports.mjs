@@ -48,7 +48,7 @@ export function compare(rows,{popup,button,show,download}) {
       button('导出对比 JSON','download',()=>download('fingerprint-comparison-'+ordered[0].time+'.json',{sameBatch:!!batch,events:ordered})));
   };
   render();
-  popup(batch?'同题对比 · '+ordered.length+' 个模型':'检测对比 · '+ordered.length+' 轮',body);
+  popup(batch?'同题对比 · '+ordered.length+' 个模型':'检测对比 · '+ordered.length+' 轮',body,null,null,'primary',null,'trend');
 }
 
 export function historyView(ctx) {

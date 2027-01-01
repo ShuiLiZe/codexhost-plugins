@@ -43,7 +43,7 @@ export function workCard({t,ready,busy,button,popup,mutate,notify,configure,rule
     on.onchange=sampling.onchange=recovery.oninput=refresh;refresh();
     popup('工作保护设置',el('div','form',
       el('div','policyTarget',el('div','',el('b','','Codex · '+t.model),note(compactSchedule(t)))),
-      toggle('停止异常会话并自动继续',on),grid,sampler,preview,risk,
+      toggle('停止异常会话并自动继续',on,true),grid,sampler,preview,risk,
       note('每轮 3 组完整指纹可能计费，异常与恢复期间均不加测。持续错配约需 '+((t.required-1)*t.interval)+' 至 '+(t.required*t.interval)+' 分钟确认，另计采样耗时。'),
       note('只处理此 Host 上同 ID 的普通 Codex 会话。停止无法撤销已执行的操作。恢复会开始新一轮，先检查进程、文件和已有改动，可能消耗模型额度。'),
       note('群聊、相关联的等待任务、待审批、已被接手或超时的会话留给你检查。不会换模型或转交。')),
@@ -56,7 +56,7 @@ export function workCard({t,ready,busy,button,popup,mutate,notify,configure,rule
         await mutate('setWork',t,{enabled:on.checked,recovery:Number(recovery.value),hours:Number(hours.value),parallel:sampling.value==='parallel',
           consent:true,reviewExisting:!!t.automated});
         notify(on.checked?'已开启工作保护，检测频率保持不变。':'已关闭工作保护。');
-      });
+      },'primary',null,'shield');
   }
   function abandon(){
     popup('取消本次自动继续？',[el('code','',t.model),note('不再向等待中的会话发送继续指令。已经提交的指令不会撤回，模型仍会按原计划复查。')],

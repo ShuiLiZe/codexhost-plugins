@@ -156,6 +156,24 @@ def test(pw,mobile):
         assert b['limit']==48 and b['timeout']==180 and b['scheduled'] and not b['autoBlock'] and b['attempts']==[]
         assert live()['tasks'][0]==initial['tasks'][0]
         sizes('new task')
+        # The batch review is reversible. Neither Back nor Escape commits it.
+        click('禁用规则')
+        fill('可信度下限（%）',67.5)
+        press(dialog.get_by_text('同时应用到其他任务',exact=True))
+        also='同时修改 '+initial['tasks'][0]['name']
+        target(also).check()
+        sizes('batch draft')
+        for back in ['返回编辑','Escape']:
+            click('保存规则',dialog)
+            expect(dialog.locator('.review')).to_contain_text('67.5%')
+            expect(button('返回编辑',dialog)).to_be_focused()
+            sizes('batch review')
+            if back=='Escape':page.keyboard.press('Escape')
+            else:click(back,dialog)
+            expect(target(also)).to_be_checked()
+            expect(target('可信度下限（%）')).to_have_value('67.5')
+        done('取消')
+        assert live()['tasks']==[initial['tasks'][0],b]
         model=edit()
         assert model.input_value()=='nyoya-gpt-5.5'
         fill('任务名称','手机和桌面 · 独立监测')

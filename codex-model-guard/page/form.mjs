@@ -26,7 +26,7 @@ export async function editor({t,models,call,button,popup,refresh,notify,defaults
   const info=note();
   const details=el('details','override',el('summary','','手动指定参考型号（可选）'),field('参考型号',expected));
   details.open=!!expected.value;
-  const streamToggle=toggle('流式检测',stream);
+  const streamToggle=toggle('流式检测',stream,true);
   const manual=el('div','grid',field('Base URL',url),field('API Key',key),field('接口协议',wire),
     el('div','checks',streamToggle,t?.hasKey?toggle('清除旧密钥',clear):null));
   const request=field('请求模型 ID',model);
@@ -141,7 +141,7 @@ export async function editor({t,models,call,button,popup,refresh,notify,defaults
   const panel=el('div','form',t?.native?[picker.panel,changeNote,field('任务名称',name)]:
     [linkSlot,linkedSlot,el('div','grid',field('任务名称',name),modelSlot),manual],
     t?.work?note('工作保护已开启。修改规则、间隔、额度或参考、暂停定时，会取消待继续会话。设置不兼容时工作保护将关闭。'):null,
-    info,details,el('div','separator'),el('div','line',toggle('定时检测',scheduled),useDefaults),applied,
+    info,details,el('div','separator'),el('div','line',toggle('定时检测',scheduled,true),useDefaults),applied,
     time.fields,time.cost,optIn,policySlot);
   popup(t?'编辑任务':'添加其他接口',panel,t?'保存更改':'创建任务',async()=>{
     if(clear.checked&&key.value)throw new Error('请输入新密钥或清除旧密钥，不能同时操作。');
@@ -178,6 +178,6 @@ export async function editor({t,models,call,button,popup,refresh,notify,defaults
       note('保留现有额度用量，原记录归档。新目标从零累计，工作保护关闭。不会改动正在运行的会话。'),
       values.autoBlock?el('div','warning','已为新模型勾选自动禁用。触发后会拦截新请求。'):null
     ],label:values.autoBlock?'更换并开启自动禁用':'确认更换',save,style:values.autoBlock?'danger':'primary'}};
-  });
+  },'primary',null,t?'edit':'network');
   await Promise.all([policy.init(),picker?.init()]);
 }

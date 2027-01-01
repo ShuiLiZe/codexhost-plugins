@@ -70,10 +70,10 @@ export function defaultsDialog({defaults,current,call,button,popup,refresh,notif
   const panel=el('div','form defaultsForm',
     el('div','summary',icon('settings'),el('div','',el('b','','只影响之后新建的任务'),
       note('已有任务保持原样。自动禁用和工作保护需逐条开启。'))),
-    el('div','line',el('h3','','定时与额度'),toggle('新增任务时预选定时检测',scheduled)),
+    el('div','line',el('h3','section-title',icon('clock'),'定时与额度'),toggle('新增任务时预选定时检测',scheduled,true)),
     controls.fields,controls.cost,
     note('单组超时仅适用于 Codex。新增定时任务前会再确认，立即检测不会开启定时。'),
-    el('div','separator'),el('h3','','默认判定规则'),field('判定指标',rule),
+    el('div','separator'),el('h3','section-title',icon('shield'),'默认判定规则'),field('判定指标',rule),
     el('div','grid',lower,severe,field('触发轮次',required)),helper,summary,shortcuts);
   panel.addEventListener('input',draw);
   panel.addEventListener('change',draw);apply(defaults);

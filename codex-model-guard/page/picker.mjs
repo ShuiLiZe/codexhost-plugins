@@ -37,6 +37,6 @@ export function findItem({label,button,popup,items,select,current}) {
     }
   };
   draw();
-  popup(label,el('div','form',el('div','searchBar',icon('search'),search),count,results));
+  popup(label,el('div','form',el('div','searchBar',icon('search'),search),count,results),null,null,'primary',null,'search');
   if(!globalThis.matchMedia?.('(pointer: coarse)').matches)search.focus({preventScroll:true});
 }

@@ -39,7 +39,7 @@ export function policyEditor({t,button,call,refresh,history=[],onChange,dedicate
   const floorBox=el('div','floorControls',el('div','line',el('span','','低于此可信度触发'),readout),
     el('div','rangePair',slider,floor),presets);
   const summary=el('div','rulePreview'),cost=note(),protectionHint=note();
-  const autoToggle=toggle('触发时自动禁用',auto);
+  const autoToggle=toggle('触发时自动禁用',auto,true);
   const missing=el('div','hookMissing',note('本任务没有精确参考。可在编辑任务中指定型号，或改看首位候选的分数。'),
     button('改用首位候选',null,()=>{metric='top';sync();},'plain'));
   const hook=codex?codexProtection({button,call,refresh,changed:sync,saveLabel:dedicated?'保存规则':'保存更改'}):null;
@@ -184,13 +184,13 @@ export async function ruleDialog({t,state,button,call,popup,refresh,notify,enabl
     }
     if(tasks.length===1)return save();
     const limit=values.rule==='severe'?'首位 ≥ '+values.threshold+'%':metrics[values.rule]+' < '+values.floor+'%';
-    popup('确认修改 '+tasks.length+' 个任务？',[
+    return {review:{title:'确认修改 '+tasks.length+' 个任务？',content:[
       el('h3','',limit+' · '+values.required+' 轮 · '+(values.autoBlock?'自动禁用':'仅告警')),
       note('自下一轮生效，修改规则将清零对应任务的连续计数。不会立即检测或追溯禁用。'),
       tasks.some(t=>t.work)?el('div','warning','规则变化会取消待继续会话。不兼容的规则会关闭工作保护。'):null,
       ...tasks.map(item=>el('div','scopeChoice',icon('shield'),el('span','',el('b','',item.name),note(item.model)),
         el('small','',item.autoBlock?'原为自动禁用':'原为仅告警')))
-    ],'确认应用',save,values.autoBlock?'danger':'primary');
-  });
+    ],label:'确认应用',save,style:values.autoBlock?'danger':'primary'}};
+  },'primary',null,'shield');
   await editor.init();
 }

@@ -7,18 +7,25 @@
 在解压后的根目录执行以下命令。使用 Node.js 22 与 Python 3.11 或更新版本。运行时依赖已内置，无需安装 npm 包。
 
 ```powershell
-node --test dev/test.mjs dev/providers-test.mjs dev/providers-adapters-test.mjs dev/providers-catalog-test.mjs dev/providers-recover-test.mjs dev/providers-visibility-test.mjs dev/providers-protocols-test.mjs dev/providers-multi-test.mjs dev/providers-multi-http-test.mjs dev/providers-dsh-test.mjs dev/providers-access-test.mjs
+node --test dev/test.mjs dev/providers-test.mjs dev/providers-adapters-test.mjs dev/providers-catalog-test.mjs dev/providers-recover-test.mjs dev/providers-visibility-test.mjs dev/providers-protocols-test.mjs dev/providers-multi-test.mjs dev/providers-multi-http-test.mjs dev/providers-dsh-test.mjs dev/providers-access-test.mjs dev/providers-relay-test.mjs
+node dev/providers-relay-memory.mjs
 node --test dev/guard-test.mjs dev/guard-v05-test.mjs dev/guard-v06-test.mjs dev/guard-v07-test.mjs dev/guard-v08-test.mjs dev/guard-v09-test.mjs dev/guard-v10-test.mjs dev/native-test.mjs
 node dev/guard-verify-policy.mjs
 python dev/build.py
 python dev/guard-build.py
 ```
 
-前两组测试使用临时目录和本机随机端口。第一组覆盖 Agent 模型与中转，包括独立默认值、DSH 自定义目录、确认前后的默认值保护、移除后访问拒绝、协议、同名多线路分流、目录变更和模型找回。第二组覆盖模型指纹守卫与原生联调。Codex 原生联调项需要本机可找到 Codex CLI，未安装时会标记跳过。测试中的 CLI 只针对临时 Codex Home 和模拟模型端点运行。不要把个人配置放进测试目录。
+两组 Node 测试使用临时目录和本机随机端口。第一组覆盖 Agent 模型与中转，包括独立默认值、DSH 自定义目录、确认前后的默认值保护、移除后访问拒绝、协议、同名多线路分流、目录变更和模型找回。第二组覆盖模型指纹守卫与原生联调。Codex 原生联调项需要本机可找到 Codex CLI，未安装时会标记跳过。测试中的 CLI 只针对临时 Codex Home 和模拟模型端点运行。不要把个人配置放进测试目录。
 
 `guard-verify-policy.mjs` 将两种百分比指标的 1,000 个刻度与公开样本分数逐项比对，再检查连续 1 到 5 轮在正常、临界、超时和重放情况下的处理。输出中「9/128」等数字表示样本内会触发的轮数，不能代表实际线路误报率。
 
 后两条命令检查入口、图片、资源大小、语法及文件清单，在 `outputs/` 生成两个可独立安装的 ZIP。两个 ZIP 均以 `manifest.json` 为首项。用同一环境重建时可比较 SHA-256。不同 zlib 版本可能改变压缩流，此时请解压比对各文件内容。
+
+## 中转内存复验与界面资源
+
+`node dev/providers-relay-memory.mjs` 为每组启动 V8 老生代上限 128 MiB 的独立子进程。在回环模拟上游收齐请求、暂不返回时，经过垃圾回收后同时取 JS 堆、常驻内存与 ArrayBuffer 读数。首位、第二位、正文后和末尾四种顺序各 3 轮，每轮 4 个 4 MiB 请求。另测 4 个 12 MiB 请求和 4 路接近 12 MiB 的 Chat 请求与回复。核对字节摘要、状态、流式响应和释放结果。读数受平台和运行时影响，不能作为进程总内存的上限。
+
+安装 Chrome 与 Python Playwright 后，`python dev/plugin-icons.py` 会直接从两个页面的 SVG 标志和样式重新渲染 256 像素的安装图标。
 
 ## Agent 模型与中转页面复验
 
@@ -74,5 +81,7 @@ guard-v09-test.mjs 检查旧任务迁移后的默认方式、串行峰值 1 与�
 ## 0.0.10 定时任务与归档
 
 `node --test dev/guard-v10-test.mjs` 在系统临时目录检查模板校验、并发版本、重新绑定、跨 Agent 确认、归档分页、旧记录恢复、校验失败、单份清除与重启后的行为。
+
+0.0.11 的页面复验补充了批量规则确认。输入自定义下限、勾选另一个任务，分别用「返回编辑」与 Esc 返回。检查焦点、阈值、已勾选的任务和取消后的原始记录。
 
 `python dev/guard-v10-browser.py capture` 仅适用于专门准备的 `work/lab10` 本机回环测试环境。需要独立 Codex Home、名为 lab 的模拟供应商、7 个可见测试模型，1 个有完整报告的手动测试任务，以及 1 份由旧版恢复的测试归档，内有两轮可导出的报告。浏览器脚本会在隔离数据目录内测试保存默认值、创建和切换目标、删除任务、清除测试归档及真实下载。不要指向日常数据目录。

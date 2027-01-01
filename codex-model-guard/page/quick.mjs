@@ -41,7 +41,7 @@ export function quickPanel({button,call,openTasks,other,notify,current,popup,dem
     draw();
   },'plain');
   const schedule=check('新增时开启定时');
-  const option=toggle('新增时开启定时',schedule);
+  const option=toggle('新增时开启定时',schedule,true);
   const plan=note();
   let defaultsRevision;
   schedule.onchange=controls;
@@ -120,7 +120,7 @@ export function quickPanel({button,call,openTasks,other,notify,current,popup,dem
     index=Math.max(0,Math.min(index,pages-1));
     if(pages>1) {
       const jump=i=>{index=i;draw();list.scrollTop=0;search.scrollIntoView({block:'start'});};
-      const prev=button('上一页',null,()=>jump(index-1)),next=button('下一页',null,()=>jump(index+1));
+      const prev=button('上一页','prev',()=>jump(index-1)),next=button('下一页','next',()=>jump(index+1));
       prev.disabled=!index||saving;next.disabled=index===pages-1||saving;
       pager.append(prev,note((index+1)+' / '+pages+' 页'),next);
     }
@@ -232,7 +232,7 @@ export function quickPanel({button,call,openTasks,other,notify,current,popup,dem
         visible?el('div','warning',visible+' 个非 Codex 模型将使用对应 Agent 的账号和权限。每个模型每轮新建 3 个独立会话，并保留在宿主历史中。'):null,
         newItems.length!==items.length?note('其余 '+(items.length-newItems.length)+' 个已有任务不会被修改。'):null,
         ...newItems.map(x=>el('code','',chosen.get(key(x.agent,x.model)).name+' · '+x.model))
-      ],'确认添加定时任务',start);
+      ],'确认添加定时任务',start,'primary',null,'clock');
       return;
     }
     const policyCount=items.filter(item=>current()?.tasks.some(t=>t.binding===item.binding&&t.model===item.model&&t.autoBlock)).length;
@@ -242,7 +242,7 @@ export function quickPanel({button,call,openTasks,other,notify,current,popup,dem
         others.length?note('非 Codex Agent 将新建 '+others.length*3+' 个独立会话，沿用当前账号与权限，保留在宿主历史中。'):null,
         policyCount?el('div','warning',policyCount+' 个任务开启了自动禁用，本次检测会计入判定。启用工作保护时也可能中断或继续原会话。'):null,
         ...[...chosen.values()].map(m=>el('code','',m.name+' · '+m.model))
-      ],others.length?'确认创建并检测':'确认检测',start);
+      ],others.length?'确认创建并检测':'确认检测',start,'primary',null,'test');
     } else await start();
   }
   async function groupsOnly(ready) {

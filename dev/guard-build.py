@@ -19,7 +19,11 @@ files=['manifest.json','README.md',m['icon'],*m['screenshots'],m['page']['style'
 for i,asset in enumerate([m['icon'],*m['screenshots']]):
     data=(src/asset).read_bytes()
     assert data.startswith(b'\x89PNG\r\n\x1a\n') and len(data)<=(512 if i else 128)*1024
-assert len(set(re.findall(r'var\((--cx-page-[\w-]+)',(src/m['page']['style']).read_text('utf-8'))))==8
+css=(src/m['page']['style']).read_text('utf-8')
+referenced=set(re.findall(r'var\((--[\w-]+)',css))
+defined=set(re.findall(r'(--[\w-]+)\s*:',css))
+assert not any(name.startswith('--cx-page-') for name in defined)
+assert referenced-defined=={'--cx-page-'+s for s in ('bg','surface','text','text-muted','border','accent','danger','radius')}
 lib=src/'backend/vendor'
 files+=['backend/vendor/fingerprint_palette.json','backend/vendor/toml-LICENSE.txt']
 assert json.loads((lib/'fingerprint_palette.json').read_text('utf-8'))['schema']=='fingerprint-palette-v1'
